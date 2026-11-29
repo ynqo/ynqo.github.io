@@ -1,128 +1,70 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<title>Atwi WebHook Sender:D</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roblox Thumbnail Grabber</title>
 <style>
-body {
-    background-color: #e8ecf2;
-    font-family: Tahoma, Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    color: #111;
-}
-.header {
-    background: linear-gradient(to bottom, #1c4d7c, #0d2b4a);
-    color: white;
-    padding: 12px 20px;
-    font-size: 20px;
-    font-weight: bold;
-    border-bottom: 3px solid #06182c;
-}
-.container {
-    width: 450px;
-    margin: 40px auto;
-    background: #ffffff;
-    border: 1px solid #7394b2;
-    padding: 20px;
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-}
-h2 {
-    color: #0d2b4a;
-    font-size: 16px;
-    margin-top: 0;
-    border-bottom: 1px solid #d0dbe6;
-    padding-bottom: 8px;
-}
-label {
-    display: block;
-    margin-top: 12px;
-    font-weight: bold;
-    font-size: 12px;
-    color: #333;
-}
-input[type="text"], textarea {
-    width: 100%;
-    padding: 6px;
-    margin-top: 4px;
-    border: 1px solid #7394b2;
-    background: #fff;
-    box-sizing: border-box;
-    font-family: Tahoma, Arial, sans-serif;
-    font-size: 12px;
-}
-textarea {
-    height: 80px;
-    resize: vertical;
-}
-button {
-    margin-top: 15px;
-    background: linear-gradient(to bottom, #5a9ed8, #2269a8);
-    color: white;
-    border: 1px solid #144470;
-    padding: 6px 18px;
-    font-weight: bold;
-    cursor: pointer;
-    font-family: Tahoma, Arial, sans-serif;
-    font-size: 12px;
-}
-button:hover {
-    background: linear-gradient(to bottom, #6ab0f2, #1c5d96);
-}
-#status {
-    margin-top: 10px;
-    font-size: 12px;
-    font-weight: bold;
-}
+  body { background: #1e1e1e; color: #fff; font-family: Tahoma, sans-serif; padding: 20px; text-align: center; }
+  .box { background: #2d2d2d; border: 2px solid #555; padding: 15px; max-width: 450px; margin: auto; }
+  input, button { padding: 10px; font-size: 16px; border: 1px solid #777; background: #111; color: #fff; width: 90%; margin: 5px 0; }
+  button { background: #0078d7; cursor: pointer; font-weight: bold; }
+  img { max-width: 100%; margin-top: 15px; border: 2px solid #444; display: none; }
+  a { color: #4da6ff; display: block; margin-top: 10px; word-break: break-all; }
 </style>
 </head>
 <body>
-<div class="header">Atwi Webhook Sender:o</div>
-<div class="container">
-<h2>Send Discord Message</h2>
-<label>Webhook URL:</label>
-<input type="text" id="webhookUrl" placeholder="https://discord.com/api/webhooks/...">
-<label>Message (Use &lt;@USER_ID&gt; for mentions):</label>
-<textarea id="messageContent" placeholder="Type your message here..."></textarea>
-<button id="sendBtn">Send</button>
-<div id="status"></div>
+
+<div class="box">
+  <h3>جلب صورة الماب (Place ID)</h3>
+  <input type="text" id="placeId" placeholder="اكتب الـ Place ID هنا (مثلاً 107040115024757)" value="107040115024757">
+  <button onclick="getThumb()">جلب الصورة</button>
+  <p id="status"></p>
+  <img id="thumbImg" alt="Thumbnail">
+  <a id="imgLink" target="_blank"></a>
 </div>
+
 <script>
-const sendBtn = document.getElementById('sendBtn');
-sendBtn.addEventListener('click', async () => {
-    const url = document.getElementById('webhookUrl').value.trim();
-    const msg = document.getElementById('messageContent').value;
-    const status = document.getElementById('status');
-    if (!url || !msg.trim()) {
-        status.style.color = 'red';
-        status.innerText = 'Please fill in all fields first!';
-        return;
+async function getThumb() {
+  const id = document.getElementById('placeId').value.trim();
+  const status = document.getElementById('status');
+  const img = document.getElementById('thumbImg');
+  const link = document.getElementById('imgLink');
+  
+  if (!id) return;
+  status.innerText = "جاري البحث...";
+  img.style.display = "none";
+  link.innerText = "";
+
+  try {
+    // 1. تحويل Place ID إلى Universe ID عبر RoProxy
+    const uRes = await fetch(`https://apis.roproxy.com/universes/v1/places/${id}/universe`);
+    const uData = await uRes.json();
+    
+    if (!uData.universeId) {
+      status.innerText = "الماب غير موجود أو الرقم خطأ!";
+      return;
     }
-    status.style.color = '#333';
-    status.innerText = 'Sending message...';
-    try {
-        const response = await fetch(url, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({ 
-                content: msg,
-                allowed_mentions: { parse: ["users", "roles", "everyone"] }
-            })
-        });
-        if (response.ok) {
-            status.style.color = 'green';
-            status.innerText = 'Message sent successfully!';
-        } else {
-            status.style.color = 'red';
-            status.innerText = 'Failed to send. Please check your URL.';
-        }
-    } catch (error) {
-        status.style.color = 'red';
-        status.innerText = 'Network connection error.';
+
+    // 2. جلب رابط الصورة عبر RoProxy
+    const tRes = await fetch(`https://thumbnails.roproxy.com/v1/games/multiget/thumbnails?universeIds=${uData.universeId}&size=768x432&format=Png&isCircular=false`);
+    const tData = await tRes.json();
+    const imageUrl = tData.data[0].thumbnails[0].imageUrl;
+
+    if (imageUrl) {
+      status.innerText = "تم الجلب بنجاح:";
+      img.src = imageUrl;
+      img.style.display = "block";
+      link.href = imageUrl;
+      link.innerText = imageUrl;
+    } else {
+      status.innerText = "ماكو صورة لهذا الماب (ممكن انحذفت).";
     }
-});
+  } catch (e) {
+    status.innerText = "صار خطأ بالاتصال، جرب مرة ثانية.";
+  }
+}
 </script>
+
 </body>
 </html>
