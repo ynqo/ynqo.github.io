@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Niggers Tool</title>
+<title>Nsa Tool</title>
 <style>
   body {
     background-color: #000000;
@@ -61,24 +61,24 @@
 </head>
 <body>
 
-  <h2>Translator (Cipher to Text)</h2>
-  <textarea id="cipherInput" placeholder="Enter cipher codes (e.g. N1A5S3_...)" oninput="decrypt()"></textarea>
+  <h2>Translator (NSA to Text)</h2>
+  <textarea id="nsaInput" placeholder="Enter NSA codes (e.g. N1A5S3_...)" oninput="decrypt()"></textarea>
   <div class="controls">
-    <button onclick="clearBox('cipherInput', 'textOutput')">Clear</button>
+    <button onclick="clearBox('nsaInput', 'textOutput')">Clear</button>
   </div>
   <textarea id="textOutput" placeholder="Decoded Arabic text..." readonly></textarea>
   <div class="controls">
     <button onclick="copyText('textOutput', this)">Copy Text</button>
   </div>
 
-  <h2>Converter (Text to Cipher)</h2>
+  <h2>Converter (Text to NSA)</h2>
   <textarea id="textInput" placeholder="Enter normal Arabic text..." oninput="encrypt()"></textarea>
   <div class="controls">
-    <button onclick="clearBox('textInput', 'cipherOutput')">Clear</button>
+    <button onclick="clearBox('textInput', 'nsaOutput')">Clear</button>
   </div>
-  <textarea id="cipherOutput" placeholder="Encoded cipher output..." readonly></textarea>
+  <textarea id="nsaOutput" placeholder="Encoded NSA output..." readonly></textarea>
   <div class="controls">
-    <button onclick="copyText('cipherOutput', this)">Copy Cipher</button>
+    <button onclick="copyText('nsaOutput', this)">Copy NSA</button>
   </div>
 
 <script>
@@ -107,11 +107,11 @@
         result += ch;
       }
     }
-    document.getElementById('cipherOutput').value = result;
+    document.getElementById('nsaOutput').value = result;
   }
 
   function decrypt() {
-    const input = document.getElementById('cipherInput').value.toUpperCase();
+    const input = document.getElementById('nsaInput').value.toUpperCase();
     let result = '';
     let i = 0;
     while (i < input.length) {
