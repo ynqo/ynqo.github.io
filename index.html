@@ -20,6 +20,11 @@
     padding-bottom: 5px;
     margin-top: 30px;
   }
+  .mode-bar {
+    margin-top: 15px;
+    display: flex;
+    gap: 8px;
+  }
   textarea {
     width: 100%;
     height: 110px;
@@ -41,6 +46,7 @@
     margin-bottom: 12px;
     display: flex;
     justify-content: flex-end;
+    gap: 8px;
   }
   button {
     background-color: #3a3a3a;
@@ -57,60 +63,126 @@
   button:active {
     background-color: #222222;
   }
+  button.active {
+    background-color: #555555;
+    border-color: #999999;
+    color: #ffffff;
+  }
 </style>
 </head>
 <body>
 
+  <div class="mode-bar">
+    <button type="button" id="btnBoth" class="active" onclick="setLang('both')">EN + AR</button>
+    <button type="button" id="btnEn" onclick="setLang('en')">EN Only</button>
+    <button type="button" id="btnAr" onclick="setLang('ar')">AR Only</button>
+  </div>
+
   <h2>Translator (NSA to Text)</h2>
-  <textarea id="nsaInput" placeholder="Enter NSA codes (e.g. K8K5M3M3M6_...)" oninput="decrypt()"></textarea>
+  <textarea id="nsaInput" placeholder="Enter NSA codes..." oninput="decrypt()"></textarea>
   <div class="controls">
-    <button onclick="clearBox('nsaInput', 'textOutput')">Clear</button>
+    <button type="button" onclick="clearPair('nsaInput', 'textOutput')">Clear</button>
   </div>
   <textarea id="textOutput" placeholder="Decoded text..." readonly></textarea>
   <div class="controls">
-    <button onclick="copyText('textOutput', this)">Copy Text</button>
+    <button type="button" onclick="copyBox('textOutput', this)">Copy Text</button>
   </div>
 
   <h2>Converter (Text to NSA)</h2>
   <textarea id="textInput" placeholder="Enter normal text..." oninput="encrypt()"></textarea>
   <div class="controls">
-    <button onclick="clearBox('textInput', 'nsaOutput')">Clear</button>
+    <button type="button" onclick="clearPair('textInput', 'nsaOutput')">Clear</button>
   </div>
   <textarea id="nsaOutput" placeholder="Encoded NSA output..." readonly></textarea>
   <div class="controls">
-    <button onclick="copyText('nsaOutput', this)">Copy NSA</button>
+    <button type="button" onclick="copyBox('nsaOutput', this)">Copy NSA</button>
   </div>
 
 <script>
-  const charToCode = {
-    'A': 'K1', 'B': 'K2', 'C': 'K3', 'D': 'K4', 'E': 'K5', 'F': 'K6', 'G': 'K7', 'H': 'K8', 'I': 'K9',
-    'J': 'M1', 'K': 'M2', 'L': 'M3', 'M': 'M4', 'N': 'M5', 'O': 'M6', 'P': 'M7', 'Q': 'M8', 'R': 'M9',
-    'S': 'R1', 'T': 'R2', 'U': 'R3', 'V': 'R4', 'W': 'R5', 'X': 'R6', 'Y': 'R7', 'Z': 'R8',
+  let currentLang = 'both';
+
+  const enCodeToChar = {
+    'K1': 'A', 'K2': 'B', 'K3': 'C', 'K4': 'D', 'K5': 'E', 'K6': 'F', 'K7': 'G', 'K8': 'H', 'K9': 'I',
+    'M1': 'J', 'M2': 'K', 'M3': 'L', 'M4': 'M', 'M5': 'N', 'M6': 'O', 'M7': 'P', 'M8': 'Q', 'M9': 'R',
+    'R1': 'S', 'R2': 'T', 'R3': 'U', 'R4': 'V', 'R5': 'W', 'R6': 'X', 'R7': 'Y', 'R8': 'Z'
+  };
+
+  const arCodeToChar = {
+    'N1': 'ا', 'N2': 'ب', 'N3': 'ت', 'N4': 'ث', 'N5': 'ج', 'N6': 'ح', 'N7': 'خ', 'N8': 'د', 'N9': 'ذ',
+    'S1': 'ر', 'S2': 'ز', 'S3': 'س', 'S4': 'ش', 'S5': 'ص', 'S6': 'ض', 'S7': 'ط', 'S8': 'ظ', 'S9': 'ع',
+    'A1': 'غ', 'A2': 'ف', 'A3': 'ق', 'A4': 'ك', 'A5': 'ل', 'A6': 'م', 'A7': 'ن', 'A8': 'ه', 'A9': 'و',
+    'C1': 'ي', 'C2': 'أ', 'C3': 'إ', 'C4': 'آ', 'C5': 'ة', 'C6': 'ى', 'C7': 'ء', 'C8': 'ؤ', 'C9': 'ئ'
+  };
+
+  const numAndSpaceCodeToChar = {
+    'X0': '0', 'X1': '1', 'X2': '2', 'X3': '3', 'X4': '4',
+    'X5': '5', 'X6': '6', 'X7': '7', 'X8': '8', 'X9': '9'
+  };
+
+  const charToEnCode = {
     'a': 'K1', 'b': 'K2', 'c': 'K3', 'd': 'K4', 'e': 'K5', 'f': 'K6', 'g': 'K7', 'h': 'K8', 'i': 'K9',
     'j': 'M1', 'k': 'M2', 'l': 'M3', 'm': 'M4', 'n': 'M5', 'o': 'M6', 'p': 'M7', 'q': 'M8', 'r': 'M9',
-    's': 'R1', 't': 'R2', 'u': 'R3', 'v': 'R4', 'w': 'R5', 'x': 'R6', 'y': 'R7', 'z': 'R8',
+    's': 'R1', 't': 'R2', 'u': 'R3', 'v': 'R4', 'w': 'R5', 'x': 'R6', 'y': 'R7', 'z': 'R8'
+  };
+
+  const charToArCode = {
     'ا': 'N1', 'ب': 'N2', 'ت': 'N3', 'ث': 'N4', 'ج': 'N5', 'ح': 'N6', 'خ': 'N7', 'د': 'N8', 'ذ': 'N9',
     'ر': 'S1', 'ز': 'S2', 'س': 'S3', 'ش': 'S4', 'ص': 'S5', 'ض': 'S6', 'ط': 'S7', 'ظ': 'S8', 'ع': 'S9',
     'غ': 'A1', 'ف': 'A2', 'ق': 'A3', 'ك': 'A4', 'ل': 'A5', 'م': 'A6', 'ن': 'A7', 'ه': 'A8', 'و': 'A9',
-    'ي': 'C1', 'أ': 'C2', 'إ': 'C3', 'آ': 'C4', 'ة': 'C5', 'ى': 'C6', 'ء': 'C7', 'ؤ': 'C8', 'ئ': 'C9',
-    '0': 'X0', '1': 'X1', '2': 'X2', '3': 'X3', '4': 'X4', '5': 'X5', '6': 'X6', '7': 'X7', '8': 'X8', '9': 'X9',
+    'ي': 'C1', 'أ': 'C2', 'إ': 'C3', 'آ': 'C4', 'ة': 'C5', 'ى': 'C6', 'ء': 'C7', 'ؤ': 'C8', 'ئ': 'C9'
+  };
+
+  const charToNumCode = {
+    '0': 'X0', '1': 'X1', '2': 'X2', '3': 'X3', '4': 'X4',
+    '5': 'X5', '6': 'X6', '7': 'X7', '8': 'X8', '9': 'X9',
     ' ': '_'
   };
 
-  const codeToChar = {};
-  for (const [key, val] of Object.entries(charToCode)) {
-    if (!codeToChar[val]) {
-      codeToChar[val] = key;
+  function setLang(mode) {
+    currentLang = mode;
+    document.getElementById('btnBoth').classList.remove('active');
+    document.getElementById('btnEn').classList.remove('active');
+    document.getElementById('btnAr').classList.remove('active');
+    if (mode === 'both') document.getElementById('btnBoth').classList.add('active');
+    if (mode === 'en') document.getElementById('btnEn').classList.add('active');
+    if (mode === 'ar') document.getElementById('btnAr').classList.add('active');
+    decrypt();
+    encrypt();
+  }
+
+  function getActiveEncodeMap() {
+    const map = Object.assign({}, charToNumCode);
+    if (currentLang === 'en' || currentLang === 'both') {
+      Object.assign(map, charToEnCode);
     }
+    if (currentLang === 'ar' || currentLang === 'both') {
+      Object.assign(map, charToArCode);
+    }
+    return map;
+  }
+
+  function getActiveDecodeMap() {
+    const map = Object.assign({}, numAndSpaceCodeToChar);
+    if (currentLang === 'en' || currentLang === 'both') {
+      Object.assign(map, enCodeToChar);
+    }
+    if (currentLang === 'ar' || currentLang === 'both') {
+      Object.assign(map, arCodeToChar);
+    }
+    return map;
   }
 
   function encrypt() {
-    const input = document.getElementById('textInput').value;
+    const text = document.getElementById('textInput').value;
+    const map = getActiveEncodeMap();
     let result = '';
-    for (let i = 0; i < input.length; i++) {
-      const ch = input[i];
-      if (charToCode[ch] !== undefined) {
-        result += charToCode[ch];
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      const lower = ch.toLowerCase();
+      if (map[ch] !== undefined) {
+        result += map[ch];
+      } else if (map[lower] !== undefined) {
+        result += map[lower];
       } else {
         result += ch;
       }
@@ -119,45 +191,51 @@
   }
 
   function decrypt() {
-    const input = document.getElementById('nsaInput').value.toUpperCase();
+    const code = document.getElementById('nsaInput').value.toUpperCase();
+    const map = getActiveDecodeMap();
     let result = '';
     let i = 0;
-    while (i < input.length) {
-      if (input[i] === '_') {
+    while (i < code.length) {
+      if (code[i] === '_') {
         result += ' ';
-        i++;
-      } else if (i + 1 < input.length) {
-        const pair = input[i] + input[i + 1];
-        if (codeToChar[pair] !== undefined) {
-          result += codeToChar[pair];
+        i += 1;
+      } else if (i + 1 < code.length) {
+        const pair = code[i] + code[i + 1];
+        if (map[pair] !== undefined) {
+          result += map[pair];
           i += 2;
         } else {
-          result += input[i];
-          i++;
+          result += code[i];
+          i += 1;
         }
       } else {
-        result += input[i];
-        i++;
+        result += code[i];
+        i += 1;
       }
     }
     document.getElementById('textOutput').value = result;
   }
 
-  function copyText(elementId, btn) {
-    const el = document.getElementById(elementId);
+  function copyBox(id, btn) {
+    const el = document.getElementById(id);
     el.select();
     el.setSelectionRange(0, 99999);
-    navigator.clipboard.writeText(el.value);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(el.value).catch(function() {});
+    }
+    try {
+      document.execCommand('copy');
+    } catch (e) {}
     const original = btn.innerText;
     btn.innerText = 'Copied';
-    setTimeout(() => {
+    setTimeout(function() {
       btn.innerText = original;
-    }, 1200);
+    }, 1000);
   }
 
-  function clearBox(inId, outId) {
-    document.getElementById(inId).value = '';
-    document.getElementById(outId).value = '';
+  function clearPair(a, b) {
+    document.getElementById(a).value = '';
+    document.getElementById(b).value = '';
   }
 </script>
 
