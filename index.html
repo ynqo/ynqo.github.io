@@ -1,69 +1,156 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roblox Thumbnail Grabber</title>
+<title>Cipher Tool</title>
 <style>
-  body { background: #1e1e1e; color: #fff; font-family: Tahoma, sans-serif; padding: 20px; text-align: center; }
-  .box { background: #2d2d2d; border: 2px solid #555; padding: 15px; max-width: 450px; margin: auto; }
-  input, button { padding: 10px; font-size: 16px; border: 1px solid #777; background: #111; color: #fff; width: 90%; margin: 5px 0; }
-  button { background: #0078d7; cursor: pointer; font-weight: bold; }
-  img { max-width: 100%; margin-top: 15px; border: 2px solid #444; display: none; }
-  a { color: #4da6ff; display: block; margin-top: 10px; word-break: break-all; }
+  body {
+    background-color: #000000;
+    color: #cccccc;
+    font-family: "Courier New", Courier, monospace;
+    margin: 40px auto;
+    max-width: 600px;
+    padding: 0 20px;
+  }
+  h2 {
+    font-size: 16px;
+    font-weight: normal;
+    text-transform: uppercase;
+    border-bottom: 1px solid #333333;
+    padding-bottom: 5px;
+    margin-top: 30px;
+  }
+  textarea {
+    width: 100%;
+    height: 110px;
+    background-color: #2b2b2b;
+    color: #ffffff;
+    border: 1px solid #555555;
+    padding: 10px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 15px;
+    box-sizing: border-box;
+    resize: vertical;
+    outline: none;
+  }
+  textarea:focus {
+    border-color: #888888;
+  }
+  .controls {
+    margin-top: 8px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: flex-end;
+  }
+  button {
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+    border: 1px solid #666666;
+    padding: 6px 14px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #4d4d4d;
+  }
+  button:active {
+    background-color: #222222;
+  }
 </style>
 </head>
 <body>
 
-<div class="box">
-  <h3>جلب صورة الماب (Place ID)</h3>
-  <input type="text" id="placeId" placeholder="اكتب الـ Place ID هنا (مثلاً 107040115024757)" value="107040115024757">
-  <button onclick="getThumb()">جلب الصورة</button>
-  <p id="status"></p>
-  <img id="thumbImg" alt="Thumbnail">
-  <a id="imgLink" target="_blank"></a>
-</div>
+  <h2>Translator (Cipher to Text)</h2>
+  <textarea id="cipherInput" placeholder="Enter cipher codes (e.g. N1A5S3_...)" oninput="decrypt()"></textarea>
+  <div class="controls">
+    <button onclick="clearBox('cipherInput', 'textOutput')">Clear</button>
+  </div>
+  <textarea id="textOutput" placeholder="Decoded Arabic text..." readonly></textarea>
+  <div class="controls">
+    <button onclick="copyText('textOutput', this)">Copy Text</button>
+  </div>
+
+  <h2>Converter (Text to Cipher)</h2>
+  <textarea id="textInput" placeholder="Enter normal Arabic text..." oninput="encrypt()"></textarea>
+  <div class="controls">
+    <button onclick="clearBox('textInput', 'cipherOutput')">Clear</button>
+  </div>
+  <textarea id="cipherOutput" placeholder="Encoded cipher output..." readonly></textarea>
+  <div class="controls">
+    <button onclick="copyText('cipherOutput', this)">Copy Cipher</button>
+  </div>
 
 <script>
-async function getThumb() {
-  const id = document.getElementById('placeId').value.trim();
-  const status = document.getElementById('status');
-  const img = document.getElementById('thumbImg');
-  const link = document.getElementById('imgLink');
-  
-  if (!id) return;
-  status.innerText = "جاري البحث...";
-  img.style.display = "none";
-  link.innerText = "";
+  const charToCode = {
+    'ا': 'N1', 'ب': 'N2', 'ت': 'N3', 'ث': 'N4', 'ج': 'N5', 'ح': 'N6', 'خ': 'N7', 'د': 'N8', 'ذ': 'N9',
+    'ر': 'S1', 'ز': 'S2', 'س': 'S3', 'ش': 'S4', 'ص': 'S5', 'ض': 'S6', 'ط': 'S7', 'ظ': 'S8', 'ع': 'S9',
+    'غ': 'A1', 'ف': 'A2', 'ق': 'A3', 'ك': 'A4', 'ل': 'A5', 'م': 'A6', 'ن': 'A7', 'ه': 'A8', 'و': 'A9',
+    'ي': 'C1', 'أ': 'C2', 'إ': 'C3', 'آ': 'C4', 'ة': 'C5', 'ى': 'C6', 'ء': 'C7', 'ؤ': 'C8', 'ئ': 'C9',
+    '0': 'X0', '1': 'X1', '2': 'X2', '3': 'X3', '4': 'X4', '5': 'X5', '6': 'X6', '7': 'X7', '8': 'X8', '9': 'X9',
+    ' ': '_'
+  };
 
-  try {
-    // 1. تحويل Place ID إلى Universe ID عبر RoProxy
-    const uRes = await fetch(`https://apis.roproxy.com/universes/v1/places/${id}/universe`);
-    const uData = await uRes.json();
-    
-    if (!uData.universeId) {
-      status.innerText = "الماب غير موجود أو الرقم خطأ!";
-      return;
-    }
-
-    // 2. جلب رابط الصورة عبر RoProxy
-    const tRes = await fetch(`https://thumbnails.roproxy.com/v1/games/multiget/thumbnails?universeIds=${uData.universeId}&size=768x432&format=Png&isCircular=false`);
-    const tData = await tRes.json();
-    const imageUrl = tData.data[0].thumbnails[0].imageUrl;
-
-    if (imageUrl) {
-      status.innerText = "تم الجلب بنجاح:";
-      img.src = imageUrl;
-      img.style.display = "block";
-      link.href = imageUrl;
-      link.innerText = imageUrl;
-    } else {
-      status.innerText = "ماكو صورة لهذا الماب (ممكن انحذفت).";
-    }
-  } catch (e) {
-    status.innerText = "صار خطأ بالاتصال، جرب مرة ثانية.";
+  const codeToChar = {};
+  for (const [key, val] of Object.entries(charToCode)) {
+    codeToChar[val] = key;
   }
-}
+
+  function encrypt() {
+    const input = document.getElementById('textInput').value;
+    let result = '';
+    for (let i = 0; i < input.length; i++) {
+      const ch = input[i];
+      if (charToCode[ch] !== undefined) {
+        result += charToCode[ch];
+      } else {
+        result += ch;
+      }
+    }
+    document.getElementById('cipherOutput').value = result;
+  }
+
+  function decrypt() {
+    const input = document.getElementById('cipherInput').value.toUpperCase();
+    let result = '';
+    let i = 0;
+    while (i < input.length) {
+      if (input[i] === '_') {
+        result += ' ';
+        i++;
+      } else if (i + 1 < input.length) {
+        const pair = input[i] + input[i + 1];
+        if (codeToChar[pair] !== undefined) {
+          result += codeToChar[pair];
+          i += 2;
+        } else {
+          result += input[i];
+          i++;
+        }
+      } else {
+        result += input[i];
+        i++;
+      }
+    }
+    document.getElementById('textOutput').value = result;
+  }
+
+  function copyText(elementId, btn) {
+    const el = document.getElementById(elementId);
+    el.select();
+    el.setSelectionRange(0, 99999);
+    navigator.clipboard.writeText(el.value);
+    const original = btn.innerText;
+    btn.innerText = 'Copied';
+    setTimeout(() => {
+      btn.innerText = original;
+    }, 1200);
+  }
+
+  function clearBox(inId, outId) {
+    document.getElementById(inId).value = '';
+    document.getElementById(outId).value = '';
+  }
 </script>
 
 </body>
