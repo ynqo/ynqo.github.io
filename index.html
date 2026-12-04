@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Nsa Tool</title>
+<title>NSA Tool</title>
 <style>
   body {
     background-color: #000000;
@@ -62,17 +62,17 @@
 <body>
 
   <h2>Translator (NSA to Text)</h2>
-  <textarea id="nsaInput" placeholder="Enter NSA codes (e.g. N1A5S3_...)" oninput="decrypt()"></textarea>
+  <textarea id="nsaInput" placeholder="Enter NSA codes (e.g. K8K5M3M3M6_...)" oninput="decrypt()"></textarea>
   <div class="controls">
     <button onclick="clearBox('nsaInput', 'textOutput')">Clear</button>
   </div>
-  <textarea id="textOutput" placeholder="Decoded Arabic text..." readonly></textarea>
+  <textarea id="textOutput" placeholder="Decoded text..." readonly></textarea>
   <div class="controls">
     <button onclick="copyText('textOutput', this)">Copy Text</button>
   </div>
 
   <h2>Converter (Text to NSA)</h2>
-  <textarea id="textInput" placeholder="Enter normal Arabic text..." oninput="encrypt()"></textarea>
+  <textarea id="textInput" placeholder="Enter normal text..." oninput="encrypt()"></textarea>
   <div class="controls">
     <button onclick="clearBox('textInput', 'nsaOutput')">Clear</button>
   </div>
@@ -83,6 +83,12 @@
 
 <script>
   const charToCode = {
+    'A': 'K1', 'B': 'K2', 'C': 'K3', 'D': 'K4', 'E': 'K5', 'F': 'K6', 'G': 'K7', 'H': 'K8', 'I': 'K9',
+    'J': 'M1', 'K': 'M2', 'L': 'M3', 'M': 'M4', 'N': 'M5', 'O': 'M6', 'P': 'M7', 'Q': 'M8', 'R': 'M9',
+    'S': 'R1', 'T': 'R2', 'U': 'R3', 'V': 'R4', 'W': 'R5', 'X': 'R6', 'Y': 'R7', 'Z': 'R8',
+    'a': 'K1', 'b': 'K2', 'c': 'K3', 'd': 'K4', 'e': 'K5', 'f': 'K6', 'g': 'K7', 'h': 'K8', 'i': 'K9',
+    'j': 'M1', 'k': 'M2', 'l': 'M3', 'm': 'M4', 'n': 'M5', 'o': 'M6', 'p': 'M7', 'q': 'M8', 'r': 'M9',
+    's': 'R1', 't': 'R2', 'u': 'R3', 'v': 'R4', 'w': 'R5', 'x': 'R6', 'y': 'R7', 'z': 'R8',
     'ا': 'N1', 'ب': 'N2', 'ت': 'N3', 'ث': 'N4', 'ج': 'N5', 'ح': 'N6', 'خ': 'N7', 'د': 'N8', 'ذ': 'N9',
     'ر': 'S1', 'ز': 'S2', 'س': 'S3', 'ش': 'S4', 'ص': 'S5', 'ض': 'S6', 'ط': 'S7', 'ظ': 'S8', 'ع': 'S9',
     'غ': 'A1', 'ف': 'A2', 'ق': 'A3', 'ك': 'A4', 'ل': 'A5', 'م': 'A6', 'ن': 'A7', 'ه': 'A8', 'و': 'A9',
@@ -93,7 +99,9 @@
 
   const codeToChar = {};
   for (const [key, val] of Object.entries(charToCode)) {
-    codeToChar[val] = key;
+    if (!codeToChar[val]) {
+      codeToChar[val] = key;
+    }
   }
 
   function encrypt() {
