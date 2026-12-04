@@ -83,90 +83,72 @@
   </div>
 
 <script>
-  const enDecode = {
+  const enCodes = {
     'K1': 'A', 'K2': 'B', 'K3': 'C', 'K4': 'D', 'K5': 'E', 'K6': 'F', 'K7': 'G', 'K8': 'H', 'K9': 'I',
     'M1': 'J', 'M2': 'K', 'M3': 'L', 'M4': 'M', 'M5': 'N', 'M6': 'O', 'M7': 'P', 'M8': 'Q', 'M9': 'R',
     'R1': 'S', 'R2': 'T', 'R3': 'U', 'R4': 'V', 'R5': 'W', 'R6': 'X', 'R7': 'Y', 'R8': 'Z'
   };
 
-  const arDecode = {
+  const arCodes = {
     'N1': 'ا', 'N2': 'ب', 'N3': 'ت', 'N4': 'ث', 'N5': 'ج', 'N6': 'ح', 'N7': 'خ', 'N8': 'د', 'N9': 'ذ',
     'S1': 'ر', 'S2': 'ز', 'S3': 'س', 'S4': 'ش', 'S5': 'ص', 'S6': 'ض', 'S7': 'ط', 'S8': 'ظ', 'S9': 'ع',
     'A1': 'غ', 'A2': 'ف', 'A3': 'ق', 'A4': 'ك', 'A5': 'ل', 'A6': 'م', 'A7': 'ن', 'A8': 'ه', 'A9': 'و',
     'C1': 'ي', 'C2': 'أ', 'C3': 'إ', 'C4': 'آ', 'C5': 'ة', 'C6': 'ى', 'C7': 'ء', 'C8': 'ؤ', 'C9': 'ئ'
   };
 
-  const numDecode = {
+  const numCodes = {
     'X0': '0', 'X1': '1', 'X2': '2', 'X3': '3', 'X4': '4',
     'X5': '5', 'X6': '6', 'X7': '7', 'X8': '8', 'X9': '9'
   };
 
-  const enEncode = {
+  const decodeMap = Object.assign({}, enCodes, arCodes, numCodes);
+
+  const encodeMap = {
     'a': 'K1', 'b': 'K2', 'c': 'K3', 'd': 'K4', 'e': 'K5', 'f': 'K6', 'g': 'K7', 'h': 'K8', 'i': 'K9',
     'j': 'M1', 'k': 'M2', 'l': 'M3', 'm': 'M4', 'n': 'M5', 'o': 'M6', 'p': 'M7', 'q': 'M8', 'r': 'M9',
-    's': 'R1', 't': 'R2', 'u': 'R3', 'v': 'R4', 'w': 'R5', 'x': 'R6', 'y': 'R7', 'z': 'R8'
-  };
-
-  const arEncode = {
+    's': 'R1', 't': 'R2', 'u': 'R3', 'v': 'R4', 'w': 'R5', 'x': 'R6', 'y': 'R7', 'z': 'R8',
     'ا': 'N1', 'ب': 'N2', 'ت': 'N3', 'ث': 'N4', 'ج': 'N5', 'ح': 'N6', 'خ': 'N7', 'د': 'N8', 'ذ': 'N9',
     'ر': 'S1', 'ز': 'S2', 'س': 'S3', 'ش': 'S4', 'ص': 'S5', 'ض': 'S6', 'ط': 'S7', 'ظ': 'S8', 'ع': 'S9',
     'غ': 'A1', 'ف': 'A2', 'ق': 'A3', 'ك': 'A4', 'ل': 'A5', 'م': 'A6', 'ن': 'A7', 'ه': 'A8', 'و': 'A9',
-    'ي': 'C1', 'أ': 'C2', 'إ': 'C3', 'آ': 'C4', 'ة': 'C5', 'ى': 'C6', 'ء': 'C7', 'ؤ': 'C8', 'ئ': 'C9'
-  };
-
-  const numEncode = {
-    '0': 'X0', '1': 'X1', '2': 'X2', '3': 'X3', '4': 'X4',
-    '5': 'X5', '6': 'X6', '7': 'X7', '8': 'X8', '9': 'X9',
+    'ي': 'C1', 'أ': 'C2', 'إ': 'C3', 'آ': 'C4', 'ة': 'C5', 'ى': 'C6', 'ء': 'C7', 'ؤ': 'C8', 'ئ': 'C9',
+    '0': 'X0', '1': 'X1', '2': 'X2', '3': 'X3', '4': 'X4', '5': 'X5', '6': 'X6', '7': 'X7', '8': 'X8', '9': 'X9',
     ' ': '_'
   };
 
-  function decodeToken(pair) {
-    if (enDecode[pair] !== undefined) return enDecode[pair];
-    if (arDecode[pair] !== undefined) return arDecode[pair];
-    if (numDecode[pair] !== undefined) return numDecode[pair];
-    return null;
-  }
-
-  function encodeChar(ch) {
-    if (numEncode[ch] !== undefined) return numEncode[ch];
-    const lower = ch.toLowerCase();
-    if (enEncode[lower] !== undefined) return enEncode[lower];
-    if (arEncode[ch] !== undefined) return arEncode[ch];
-    return ch;
-  }
-
   function convertToNSA() {
-    const input = document.getElementById('textInput').value;
-    let output = '';
-    for (let i = 0; i < input.length; i++) {
-      output += encodeChar(input[i]);
+    const text = document.getElementById('textInput').value;
+    let out = '';
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      const lower = ch.toLowerCase();
+      if (encodeMap[ch] !== undefined) {
+        out += encodeMap[ch];
+      } else if (encodeMap[lower] !== undefined) {
+        out += encodeMap[lower];
+      } else {
+        out += ch;
+      }
     }
-    document.getElementById('nsaOutput').value = output;
+    document.getElementById('nsaOutput').value = out;
   }
 
   function translateNSA() {
-    const input = document.getElementById('nsaInput').value.toUpperCase();
-    let output = '';
+    const raw = document.getElementById('nsaInput').value.toUpperCase();
+    let out = '';
     let i = 0;
-    while (i < input.length) {
-      if (input[i] === '_') {
-        output += ' ';
-        i++;
-      } else if (i + 1 < input.length) {
-        const decoded = decodeToken(input[i] + input[i + 1]);
-        if (decoded !== null) {
-          output += decoded;
-          i += 2;
-        } else {
-          output += input[i];
-          i++;
-        }
+    while (i < raw.length) {
+      if (raw[i] === '_') {
+        out += ' ';
+        i += 1;
+      } else if (i + 1 < raw.length && decodeMap[raw[i] + raw[i + 1]] !== undefined) {
+        out += decodeMap[raw[i] + raw[i + 1]];
+        i += 2;
       } else {
-        output += input[i];
-        i++;
+        out += raw[i];
+        i += 1;
       }
     }
-    document.getElementById('textOutput').value = output;
+    document.getElementById('textOutput').value = out;
   }
 
   function copyBox(id, btn) {
