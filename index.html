@@ -3,29 +3,33 @@ here<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RBXM to Luau Converter || By Nsa Clan:D</title>
+<title>RBXM to Luau Converter by Atwi & Nsa Clan</title>
 <style>
 :root {
-  --bg-main: #0e1217;
-  --bg-panel: #151a21;
-  --bg-elevated: #1c232d;
-  --bg-input: #0a0d11;
-  --border-subtle: #28303d;
-  --border-strong: #3b4658;
-  --text-primary: #e6edf3;
-  --text-secondary: #9ba5b4;
-  --text-muted: #697280;
-  --accent: #3b82f6;
-  --accent-hover: #2563eb;
-  --ok-bg: #11241c;
-  --ok-border: #1e4f3a;
-  --ok-text: #4ade80;
-  --warn-bg: #271c0b;
-  --warn-border: #634513;
-  --warn-text: #fbbf24;
-  --err-bg: #281114;
-  --err-border: #662028;
-  --err-text: #f87171;
+  --bg-page: #111111;
+  --bg-panel: #181818;
+  --bg-elevated: #222222;
+  --bg-input: #131313;
+  --border-dim: #2b2b2b;
+  --border-mid: #404040;
+  --border-hi: #6e6e6e;
+  --text-main: #eeeeee;
+  --text-sub: #a8a8a8;
+  --text-dim: #737373;
+  --accent-bg: #d8d8d8;
+  --accent-fg: #111111;
+  --accent-hover: #ffffff;
+  --btn-bg: #242424;
+  --btn-hover: #303030;
+  --status-ok-bg: #1d1d1d;
+  --status-ok-bd: #525252;
+  --status-ok-fg: #e5e5e5;
+  --status-warn-bg: #1c1c1c;
+  --status-warn-bd: #484848;
+  --status-warn-fg: #cccccc;
+  --status-err-bg: #221a1a;
+  --status-err-bd: #6b4747;
+  --status-err-fg: #e5b8b8;
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
@@ -38,291 +42,324 @@ here<!DOCTYPE html>
 html, body {
   margin: 0;
   padding: 0;
-  background-color: var(--bg-main);
-  color: var(--text-primary);
+  background-color: var(--bg-page);
+  color: var(--text-main);
   font-family: var(--font-sans);
-  font-size: 14px;
+  font-size: 13.5px;
   line-height: 1.45;
   min-height: 100vh;
 }
 
-.app-shell {
+.shell {
   width: 100%;
-  max-width: 1380px;
+  max-width: 1440px;
   margin: 0 auto;
-  padding: 14px;
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
 }
 
 .topbar {
   background-color: var(--bg-panel);
-  border: 1px solid var(--border-subtle);
-  padding: 12px 16px;
+  border: 1px solid var(--border-dim);
+  padding: 10px 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  min-height: 54px;
+  min-height: 50px;
 }
 
-.brand-title {
+.brand {
   margin: 0;
-  font-size: 17px;
+  font-size: 15.5px;
   font-weight: 700;
   letter-spacing: -0.01em;
-  color: var(--text-primary);
+  color: var(--text-main);
   white-space: nowrap;
 }
 
-.mode-switch-wrap {
+.mode-group {
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border-mid);
   background-color: var(--bg-input);
   flex-shrink: 0;
 }
 
-.mode-switch-btn {
+.mode-btn {
   appearance: none;
   border: 0;
   background-color: transparent;
-  color: var(--text-secondary);
-  padding: 7px 12px;
+  color: var(--text-sub);
+  padding: 7px 11px;
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
 }
 
-.mode-switch-btn + .mode-switch-btn {
-  border-left: 1px solid var(--border-strong);
+.mode-btn + .mode-btn {
+  border-left: 1px solid var(--border-mid);
 }
 
-.mode-switch-btn.active {
-  background-color: var(--accent);
-  color: #ffffff;
+.mode-btn:hover:not(.active) {
+  background-color: var(--bg-elevated);
+  color: var(--text-main);
 }
 
-.grid-main {
+.mode-btn.active {
+  background-color: var(--accent-bg);
+  color: var(--accent-fg);
+}
+
+.workspace {
   display: grid;
-  grid-template-columns: minmax(310px, 410px) minmax(0, 1fr);
-  gap: 14px;
+  grid-template-columns: minmax(320px, 430px) minmax(0, 1fr);
+  gap: 12px;
   align-items: start;
 }
 
-.col-left, .col-right {
+.col {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   min-width: 0;
 }
 
 .panel {
   background-color: var(--bg-panel);
-  border: 1px solid var(--border-subtle);
-  padding: 14px;
+  border: 1px solid var(--border-dim);
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
-.panel-header {
+.panel-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-dim);
 }
 
 .panel-title {
   margin: 0;
-  font-size: 12.5px;
+  font-size: 11.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--text-primary);
+  letter-spacing: 0.05em;
+  color: var(--text-main);
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-sub);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-dim);
+  padding: 3px 7px;
+  white-space: nowrap;
 }
 
 .dropzone {
   background-color: var(--bg-input);
-  border: 1px dashed var(--border-strong);
-  padding: 18px 14px;
+  border: 1px dashed var(--border-mid);
+  padding: 18px 12px;
   text-align: center;
   cursor: pointer;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
 }
 
 .dropzone:hover, .dropzone.dragover {
-  border-color: var(--accent);
+  border-color: var(--border-hi);
   background-color: var(--bg-elevated);
 }
 
-.dropzone-main {
+.drop-title {
   font-size: 13px;
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--text-main);
 }
 
-.dropzone-sub {
-  font-size: 12px;
-  color: var(--text-secondary);
+.drop-sub {
+  font-size: 11.5px;
+  color: var(--text-dim);
 }
 
-.file-input-hidden {
+.hidden-input {
   display: none;
 }
 
-.action-row {
+.btn-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 7px;
 }
 
 .btn {
   appearance: none;
-  background-color: var(--bg-elevated);
-  color: var(--text-primary);
-  border: 1px solid var(--border-strong);
-  padding: 8px 12px;
+  background-color: var(--btn-bg);
+  color: var(--text-main);
+  border: 1px solid var(--border-mid);
+  padding: 7px 11px;
   font-family: var(--font-sans);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .btn:hover:not(:disabled) {
-  border-color: var(--accent);
-  background-color: #232c39;
+  background-color: var(--btn-hover);
+  border-color: var(--border-hi);
 }
 
-.btn-primary {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: #ffffff;
+.btn-solid {
+  background-color: var(--accent-bg);
+  border-color: var(--accent-bg);
+  color: var(--accent-fg);
 }
 
-.btn-primary:hover:not(:disabled) {
+.btn-solid:hover:not(:disabled) {
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
 }
 
 .btn:disabled {
-  opacity: 0.45;
+  opacity: 0.4;
   cursor: not-allowed;
 }
 
-.status-box {
-  border: 1px solid var(--border-subtle);
+.status-bar {
   background-color: var(--bg-input);
-  padding: 10px 12px;
+  border: 1px solid var(--border-dim);
+  padding: 8px 10px;
   font-size: 12px;
-  color: var(--text-secondary);
+  color: var(--text-sub);
   word-break: break-word;
 }
 
-.status-box.ok {
-  background-color: var(--ok-bg);
-  border-color: var(--ok-border);
-  color: var(--ok-text);
+.status-bar.ok {
+  background-color: var(--status-ok-bg);
+  border-color: var(--status-ok-bd);
+  color: var(--status-ok-fg);
 }
 
-.status-box.warn {
-  background-color: var(--warn-bg);
-  border-color: var(--warn-border);
-  color: var(--warn-text);
+.status-bar.warn {
+  background-color: var(--status-warn-bg);
+  border-color: var(--status-warn-bd);
+  color: var(--status-warn-fg);
 }
 
-.status-box.err {
-  background-color: var(--err-bg);
-  border-color: var(--err-border);
-  color: var(--err-text);
+.status-bar.err {
+  background-color: var(--status-err-bg);
+  border-color: var(--status-err-bd);
+  color: var(--status-err-fg);
 }
 
-.meta-grid {
+.stats-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
+  gap: 7px;
 }
 
-.meta-cell {
+.stat-box {
   background-color: var(--bg-input);
-  border: 1px solid var(--border-subtle);
-  padding: 8px 10px;
+  border: 1px solid var(--border-dim);
+  padding: 7px 9px;
 }
 
-.meta-key {
-  font-size: 11px;
+.stat-label {
+  font-size: 10.5px;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--text-muted);
+  letter-spacing: 0.04em;
+  color: var(--text-dim);
 }
 
-.meta-val {
+.stat-value {
   margin-top: 2px;
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 600;
-  color: var(--text-primary);
+  color: var(--text-main);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.options-list {
+.analyzer-tabs {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  border-bottom: 1px solid var(--border-dim);
+  gap: 4px;
 }
 
-.check-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12px;
-  color: var(--text-secondary);
+.tab-btn {
+  appearance: none;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-bottom: 0;
+  color: var(--text-dim);
+  padding: 5px 9px;
+  font-family: var(--font-mono);
+  font-size: 11px;
   cursor: pointer;
 }
 
-.check-row input {
-  width: 15px;
-  height: 15px;
-  accent-color: var(--accent);
-  cursor: pointer;
-}
-
-.tree-view {
+.tab-btn.active {
   background-color: var(--bg-input);
-  border: 1px solid var(--border-subtle);
-  padding: 10px;
-  max-height: 270px;
+  border-color: var(--border-dim);
+  color: var(--text-main);
+}
+
+.analyzer-box {
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-dim);
+  padding: 9px;
+  max-height: 290px;
   overflow: auto;
   font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-secondary);
+  font-size: 11.5px;
+  color: var(--text-sub);
 }
 
-.tree-node {
+.tree-row {
   padding: 2px 0;
   white-space: nowrap;
 }
 
-.tree-class {
-  color: #60a5fa;
-  font-weight: 600;
+.tree-cls {
+  color: #d4d4d4;
+  font-weight: 700;
 }
 
-.tree-name {
-  color: var(--text-primary);
+.tree-nm {
+  color: #9e9e9e;
 }
 
-.code-toolbar {
+.tree-meta {
+  color: #6b6b6b;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 0;
+  border-bottom: 1px solid #1f1f1f;
+}
+
+.summary-line:last-child {
+  border-bottom: 0;
+}
+
+.toolbar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -330,855 +367,1169 @@ html, body {
   gap: 8px;
 }
 
-.badge-tag {
+.copy-feedback {
   font-family: var(--font-mono);
   font-size: 11.5px;
-  color: var(--text-secondary);
-  background-color: var(--bg-input);
-  border: 1px solid var(--border-subtle);
-  padding: 4px 8px;
-}
-
-.copy-state {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--ok-text);
+  color: var(--text-main);
   min-height: 18px;
 }
 
-.copy-state.err {
-  color: var(--err-text);
+.copy-feedback.err {
+  color: var(--status-err-fg);
 }
 
-.code-area {
+.code-editor {
   width: 100%;
-  min-height: 550px;
+  min-height: 600px;
   background-color: var(--bg-input);
-  color: var(--text-primary);
-  border: 1px solid var(--border-subtle);
+  color: var(--text-main);
+  border: 1px solid var(--border-dim);
   padding: 12px;
   font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.5;
   resize: vertical;
   tab-size: 4;
 }
 
-.code-area:focus {
+.code-editor:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--border-hi);
 }
 
-@media (max-width: 920px) {
-  .grid-main {
+@media (max-width: 960px) {
+  .workspace {
     grid-template-columns: 1fr;
   }
-  .code-area {
-    min-height: 380px;
+  .code-editor {
+    min-height: 400px;
   }
 }
 
-@media (max-width: 600px) {
-  .app-shell {
-    padding: 10px;
-  }
+@media (max-width: 680px) {
   .topbar {
-    padding: 10px 12px;
+    padding: 8px 10px;
   }
-  .brand-title {
-    font-size: 14.5px;
+  .brand {
+    font-size: 13.5px;
   }
-  .mode-switch-btn {
-    padding: 6px 8px;
-    font-size: 11.5px;
+  .mode-btn {
+    padding: 6px 7px;
+    font-size: 11px;
   }
-  .meta-grid {
+  .stats-grid {
     grid-template-columns: 1fr;
   }
 }
 </style>
 </head>
 <body>
-<div class="app-shell">
+<div class="shell">
   <header class="topbar">
-    <h1 class="brand-title">RBXM to Luau Converter</h1>
-    <div class="mode-switch-wrap" role="group" aria-label="Target Mode">
-      <button type="button" id="modeExecutorBtn" class="mode-switch-btn active">Executor</button>
-      <button type="button" id="modeStudioBtn" class="mode-switch-btn">Studio LocalScript</button>
+    <h1 class="brand">RBXM to Luau Converter</h1>
+    <div class="mode-group" role="group" aria-label="Target Environment">
+      <button type="button" id="modeExecLocal" class="mode-btn active">Executor (LocalScript)</button>
+      <button type="button" id="modeStudioLocal" class="mode-btn">Studio (LocalScript)</button>
+      <button type="button" id="modeStudioScript" class="mode-btn">Studio (Script)</button>
     </div>
   </header>
 
-  <main class="grid-main">
-    <section class="col-left">
+  <main class="workspace">
+    <section class="col">
       <div class="panel">
-        <div class="panel-header">
-          <h2 class="panel-title">Model / GUI File</h2>
-          <span id="formatBadge" class="badge-tag">NONE</span>
+        <div class="panel-head">
+          <h2 class="panel-title">Model Input</h2>
+          <span id="fmtTag" class="tag">IDLE</span>
         </div>
 
         <div id="dropzone" class="dropzone" tabindex="0">
-          <div class="dropzone-main">Drop .rbxm or .rbxmx file here or click to select</div>
-          <div class="dropzone-sub">Automatic XML &amp; Binary LZ4 decompression and parsing</div>
+          <div class="drop-title">Drop .rbxm or .rbxmx file or click to browse</div>
+          <div class="drop-sub">Full Binary LZ4/ZSTD chunk reader and XML parser</div>
         </div>
-        <input type="file" id="fileInput" class="file-input-hidden" accept=".rbxm,.rbxmx,application/xml,text/xml,application/octet-stream">
+        <input type="file" id="fileInput" class="hidden-input" accept=".rbxm,.rbxmx,application/xml,text/xml,application/octet-stream">
 
-        <div class="action-row">
-          <button type="button" id="browseBtn" class="btn">Select File</button>
+        <div class="btn-row">
+          <button type="button" id="selectBtn" class="btn">Select File</button>
           <button type="button" id="clearBtn" class="btn" disabled>Clear</button>
         </div>
 
-        <div id="statusBox" class="status-box">Ready for a .rbxm or .rbxmx file.</div>
+        <div id="statusBar" class="status-bar">Waiting for .rbxm or .rbxmx file.</div>
 
-        <div class="meta-grid">
-          <div class="meta-cell">
-            <div class="meta-key">Input File</div>
-            <div id="metaFile" class="meta-val">-</div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">Source File</div>
+            <div id="statFile" class="stat-value">-</div>
           </div>
-          <div class="meta-cell">
-            <div class="meta-key">Output File</div>
-            <div id="metaOutFile" class="meta-val">output.luau</div>
+          <div class="stat-box">
+            <div class="stat-label">Detected Format</div>
+            <div id="statFormat" class="stat-value">-</div>
           </div>
-          <div class="meta-cell">
-            <div class="meta-key">Format</div>
-            <div id="metaFormat" class="meta-val">-</div>
+          <div class="stat-box">
+            <div class="stat-label">Instances</div>
+            <div id="statInstances" class="stat-value">0</div>
           </div>
-          <div class="meta-cell">
-            <div class="meta-key">Instances</div>
-            <div id="metaCount" class="meta-val">0</div>
+          <div class="stat-box">
+            <div class="stat-label">Properties / Scripts</div>
+            <div id="statPropsScripts" class="stat-value">0 / 0</div>
           </div>
         </div>
       </div>
 
       <div class="panel">
-        <div class="panel-header">
-          <h2 class="panel-title">Output Options</h2>
+        <div class="panel-head">
+          <h2 class="panel-title">Deep Analyzer</h2>
+          <span id="chunkTag" class="tag">0 CHUNKS</span>
         </div>
-        <div class="options-list">
-          <label class="check-row">
-            <input type="checkbox" id="optIncludeScripts" checked>
-            <span>Include script source execution blocks</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" id="optSkipEmpty" checked>
-            <span>Omit empty text/string properties</span>
-          </label>
-          <label class="check-row">
-            <input type="checkbox" id="optWrapFunc" checked>
-            <span>Wrap builder inside a local function</span>
-          </label>
-        </div>
-      </div>
 
-      <div class="panel">
-        <div class="panel-header">
-          <h2 class="panel-title">Hierarchy</h2>
+        <div class="analyzer-tabs">
+          <button type="button" id="tabTree" class="tab-btn active">Hierarchy</button>
+          <button type="button" id="tabClasses" class="tab-btn">Classes</button>
+          <button type="button" id="tabScripts" class="tab-btn">Scripts</button>
+          <button type="button" id="tabMeta" class="tab-btn">Chunks &amp; Meta</button>
         </div>
-        <div id="treeView" class="tree-view">No items loaded.</div>
+
+        <div id="analyzerBox" class="analyzer-box">No file analyzed.</div>
       </div>
     </section>
 
-    <section class="col-right">
+    <section class="col">
       <div class="panel">
-        <div class="panel-header">
-          <h2 class="panel-title">Luau Script Output</h2>
-          <span id="outNameBadge" class="badge-tag">output.luau</span>
+        <div class="panel-head">
+          <h2 class="panel-title">Luau Translator &amp; Export</h2>
+          <span id="outTag" class="tag">output.luau</span>
         </div>
 
-        <div class="code-toolbar">
-          <div class="action-row">
-            <button type="button" id="copyBtn" class="btn btn-primary" disabled>Copy Full Luau</button>
-            <button type="button" id="downloadBtn" class="btn btn-primary" disabled>Download .luau</button>
-            <button type="button" id="rebuildBtn" class="btn" disabled>Regenerate</button>
+        <div class="toolbar">
+          <div class="btn-row">
+            <button type="button" id="copyBtn" class="btn btn-solid" disabled>Copy Full Code</button>
+            <button type="button" id="downloadLuauBtn" class="btn btn-solid" disabled>Download .luau</button>
+            <button type="button" id="downloadRbxmxBtn" class="btn" disabled>Download Unpacked .rbxmx (Studio)</button>
           </div>
-          <div id="copyState" class="copy-state"></div>
+          <div id="copyFeedback" class="copy-feedback"></div>
         </div>
 
-        <textarea id="luauOutput" class="code-area" spellcheck="false" placeholder="Generated Luau LocalScript will appear here..."></textarea>
+        <textarea id="codeOutput" class="code-editor" spellcheck="false" placeholder="Decoded Luau script output will appear here..."></textarea>
       </div>
     </section>
   </main>
 </div>
 
 <script>
-const state = {
-  targetMode: "executor",
+const appState = {
+  mode: "executor_local",
   fileName: "",
   baseName: "output",
-  format: "NONE",
+  formatLabel: "",
   roots: [],
-  hasData: false
+  allNodes: [],
+  chunks: [],
+  metaEntries: {},
+  sharedStrings: [],
+  activeTab: "tree",
+  hasFile: false
 };
 
-const SKIP_PROPS = new Set([
-  "SourceAssetId", "Tags", "AttributesSerialize", "Capabilities",
-  "DefinesCapabilities", "Sandboxed", "ScriptGuid", "LinkedSource"
+const NON_SCRIPTABLE_PROPS = new Set([
+  "SourceAssetId",
+  "Tags",
+  "AttributesSerialize",
+  "Capabilities",
+  "DefinesCapabilities",
+  "Sandboxed",
+  "ScriptGuid",
+  "LinkedSource",
+  "UniqueId",
+  "HistoryId",
+  "Archivable"
 ]);
+
+const GUI_ROOT_CLASSES = new Set([
+  "ScreenGui",
+  "BillboardGui",
+  "SurfaceGui",
+  "GuiMain"
+]);
+
+const BRICK_COLORS = {
+  1: [242, 243, 243],
+  2: [161, 165, 162],
+  3: [249, 233, 153],
+  5: [215, 197, 154],
+  6: [194, 218, 184],
+  9: [232, 186, 200],
+  11: [128, 187, 219],
+  12: [203, 132, 66],
+  18: [204, 142, 105],
+  21: [196, 40, 28],
+  23: [13, 105, 172],
+  24: [245, 205, 48],
+  26: [27, 42, 53],
+  28: [40, 127, 71],
+  29: [161, 196, 140],
+  37: [75, 151, 75],
+  38: [160, 95, 53],
+  45: [180, 210, 228],
+  101: [218, 134, 122],
+  102: [110, 153, 202],
+  104: [107, 50, 124],
+  105: [226, 155, 64],
+  106: [218, 133, 65],
+  107: [0, 143, 156],
+  119: [164, 189, 71],
+  125: [234, 184, 146],
+  135: [116, 134, 157],
+  141: [39, 70, 45],
+  151: [120, 144, 130],
+  153: [149, 121, 119],
+  192: [105, 64, 40],
+  194: [163, 162, 165],
+  199: [99, 95, 98],
+  208: [229, 228, 223],
+  217: [124, 92, 70],
+  226: [253, 234, 141],
+  301: [80, 109, 84],
+  305: [82, 124, 174],
+  315: [9, 137, 207],
+  327: [152, 194, 219],
+  335: [231, 231, 236],
+  351: [188, 155, 93],
+  352: [199, 172, 120],
+  1001: [248, 248, 248],
+  1002: [205, 205, 205],
+  1003: [17, 17, 17],
+  1004: [255, 0, 0],
+  1005: [255, 176, 0],
+  1006: [180, 128, 255],
+  1007: [163, 75, 75],
+  1008: [193, 190, 66],
+  1009: [255, 255, 0],
+  1010: [0, 0, 255],
+  1011: [0, 32, 96],
+  1012: [33, 84, 185],
+  1013: [4, 175, 236],
+  1014: [170, 85, 0],
+  1015: [170, 0, 170],
+  1016: [255, 102, 204],
+  1017: [255, 175, 0],
+  1018: [18, 238, 212],
+  1019: [0, 255, 255],
+  1020: [0, 255, 0],
+  1021: [58, 125, 21],
+  1022: [127, 142, 100],
+  1023: [140, 91, 159],
+  1024: [175, 221, 255],
+  1025: [255, 201, 201],
+  1026: [177, 167, 255],
+  1027: [159, 243, 233],
+  1028: [204, 255, 204],
+  1029: [255, 255, 204],
+  1030: [255, 204, 153],
+  1031: [98, 37, 209],
+  1032: [255, 0, 191]
+};
+
+const ENUM_CLASS_MAP = {
+  Font: "Font",
+  TextXAlignment: "TextXAlignment",
+  TextYAlignment: "TextYAlignment",
+  ScaleType: "ScaleType",
+  ResamplerMode: "ResamplerMode",
+  SortOrder: "SortOrder",
+  FillDirection: "FillDirection",
+  HorizontalAlignment: "HorizontalAlignment",
+  VerticalAlignment: "VerticalAlignment",
+  StartCorner: "StartCorner",
+  AutomaticSize: "AutomaticSize",
+  SizeConstraint: "SizeConstraint",
+  BorderMode: "BorderMode",
+  ZIndexBehavior: "ZIndexBehavior",
+  ScreenInsets: "ScreenInsets",
+  ApplyStrokeMode: "ApplyStrokeMode",
+  LineJoinMode: "LineJoinMode",
+  EasingStyle: "EasingStyle",
+  EasingDirection: "EasingDirection",
+  Material: "Material",
+  PartType: "PartType",
+  Shape: "PartType",
+  TopSurface: "SurfaceType",
+  BottomSurface: "SurfaceType",
+  LeftSurface: "SurfaceType",
+  RightSurface: "SurfaceType",
+  FrontSurface: "SurfaceType",
+  BackSurface: "SurfaceType",
+  ScrollingDirection: "ScrollingDirection",
+  ElasticBehavior: "ElasticBehavior",
+  ScrollBarInset: "ScrollBarInset",
+  VerticalScrollBarPosition: "VerticalScrollBarPosition",
+  AspectType: "AspectType",
+  DominantAxis: "DominantAxis",
+  FormFactor: "FormFactor",
+  RunContext: "RunContext",
+  MeshType: "MeshType",
+  RenderFidelity: "RenderFidelity",
+  CollisionFidelity: "CollisionFidelity",
+  LightingStyle: "LightingStyle",
+  Technology: "Technology"
+};
 
 const dropzone = document.getElementById("dropzone");
 const fileInput = document.getElementById("fileInput");
-const browseBtn = document.getElementById("browseBtn");
+const selectBtn = document.getElementById("selectBtn");
 const clearBtn = document.getElementById("clearBtn");
 const copyBtn = document.getElementById("copyBtn");
-const downloadBtn = document.getElementById("downloadBtn");
-const rebuildBtn = document.getElementById("rebuildBtn");
-const modeExecutorBtn = document.getElementById("modeExecutorBtn");
-const modeStudioBtn = document.getElementById("modeStudioBtn");
-const statusBox = document.getElementById("statusBox");
-const formatBadge = document.getElementById("formatBadge");
-const outNameBadge = document.getElementById("outNameBadge");
-const metaFile = document.getElementById("metaFile");
-const metaOutFile = document.getElementById("metaOutFile");
-const metaFormat = document.getElementById("metaFormat");
-const metaCount = document.getElementById("metaCount");
-const treeView = document.getElementById("treeView");
-const luauOutput = document.getElementById("luauOutput");
-const copyState = document.getElementById("copyState");
-const optIncludeScripts = document.getElementById("optIncludeScripts");
-const optSkipEmpty = document.getElementById("optSkipEmpty");
-const optWrapFunc = document.getElementById("optWrapFunc");
+const downloadLuauBtn = document.getElementById("downloadLuauBtn");
+const downloadRbxmxBtn = document.getElementById("downloadRbxmxBtn");
+const statusBar = document.getElementById("statusBar");
+const fmtTag = document.getElementById("fmtTag");
+const chunkTag = document.getElementById("chunkTag");
+const outTag = document.getElementById("outTag");
+const statFile = document.getElementById("statFile");
+const statFormat = document.getElementById("statFormat");
+const statInstances = document.getElementById("statInstances");
+const statPropsScripts = document.getElementById("statPropsScripts");
+const analyzerBox = document.getElementById("analyzerBox");
+const codeOutput = document.getElementById("codeOutput");
+const copyFeedback = document.getElementById("copyFeedback");
 
-function setTargetMode(mode) {
-  state.targetMode = mode;
-  if (mode === "executor") {
-    modeExecutorBtn.classList.add("active");
-    modeStudioBtn.classList.remove("active");
-  } else {
-    modeStudioBtn.classList.add("active");
-    modeExecutorBtn.classList.remove("active");
-  }
-  if (state.hasData) {
-    rebuildAndRender();
+const modeExecLocal = document.getElementById("modeExecLocal");
+const modeStudioLocal = document.getElementById("modeStudioLocal");
+const modeStudioScript = document.getElementById("modeStudioScript");
+
+const tabTree = document.getElementById("tabTree");
+const tabClasses = document.getElementById("tabClasses");
+const tabScripts = document.getElementById("tabScripts");
+const tabMeta = document.getElementById("tabMeta");
+
+function setMode(mode) {
+  appState.mode = mode;
+  modeExecLocal.classList.toggle("active", mode === "executor_local");
+  modeStudioLocal.classList.toggle("active", mode === "studio_local");
+  modeStudioScript.classList.toggle("active", mode === "studio_script");
+  if (appState.hasFile) {
+    regenerateOutput();
   }
 }
 
-function setStatus(type, message) {
-  statusBox.className = "status-box" + (type ? " " + type : "");
-  statusBox.textContent = message;
+function setAnalyzerTab(tab) {
+  appState.activeTab = tab;
+  tabTree.classList.toggle("active", tab === "tree");
+  tabClasses.classList.toggle("active", tab === "classes");
+  tabScripts.classList.toggle("active", tab === "scripts");
+  tabMeta.classList.toggle("active", tab === "meta");
+  renderAnalyzer();
 }
 
-function stripFileExtension(name) {
+function setStatus(type, msg) {
+  statusBar.className = "status-bar" + (type ? " " + type : "");
+  statusBar.textContent = msg;
+}
+
+function baseNameFromFile(name) {
   const clean = (name || "output").trim();
   const idx = clean.lastIndexOf(".");
   if (idx <= 0) return clean || "output";
   return clean.slice(0, idx) || "output";
 }
 
-function sanitizeIdentifier(name, fallback) {
-  let s = (name || fallback || "Item").replace(/[^A-Za-z0-9_]/g, "_");
-  if (!s || /^[0-9]/.test(s)) {
-    s = "_" + (s || "Item");
+function safeIdent(raw, fallback) {
+  let id = String(raw || fallback || "Obj").replace(/[^A-Za-z0-9_]/g, "_");
+  if (!id || /^[0-9]/.test(id)) {
+    id = "_" + (id || "Obj");
   }
-  return s;
+  const reserved = new Set([
+    "and", "break", "do", "else", "elseif", "end", "false", "for",
+    "function", "goto", "if", "in", "local", "nil", "not", "or",
+    "repeat", "return", "then", "true", "until", "while", "continue", "export", "type"
+  ]);
+  if (reserved.has(id)) {
+    id = "_" + id;
+  }
+  return id;
 }
 
-function escapeLuauString(str) {
-  const s = String(str ?? "");
-  return '"' + s
-    .replace(/\\/g, "\\\\")
-    .replace(/"/g, '\\"')
-    .replace(/\r/g, "\\r")
-    .replace(/\n/g, "\\n")
-    .replace(/\0/g, "\\0") + '"';
-}
-
-function toLuauLongString(str) {
-  const s = String(str ?? "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
-  let eqCount = 0;
-  while (s.includes("]" + "=".repeat(eqCount) + "]")) {
-    eqCount++;
-  }
-  const open = "[" + "=".repeat(eqCount) + "[";
-  const close = "]" + "=".repeat(eqCount) + "]";
-  return open + "\n" + s + close;
-}
-
-function countNodes(nodes) {
-  let total = 0;
-  for (const n of nodes) {
-    total += 1 + countNodes(n.children || []);
-  }
-  return total;
-}
-
-function renderTree(nodes) {
-  if (!nodes || nodes.length === 0) {
-    treeView.textContent = "No hierarchy items parsed.";
-    return;
-  }
-  const frag = document.createDocumentFragment();
-  function walk(list, depth) {
-    for (const item of list) {
-      const row = document.createElement("div");
-      row.className = "tree-node";
-      const prefix = document.createElement("span");
-      prefix.textContent = "  ".repeat(depth) + (depth > 0 ? "|- " : "");
-      const cls = document.createElement("span");
-      cls.className = "tree-class";
-      cls.textContent = item.className;
-      const sep = document.createElement("span");
-      sep.textContent = " : ";
-      const nm = document.createElement("span");
-      nm.className = "tree-name";
-      nm.textContent = item.props.Name || item.className;
-      row.appendChild(prefix);
-      row.appendChild(cls);
-      row.appendChild(sep);
-      row.appendChild(nm);
-      frag.appendChild(row);
-      if (item.children && item.children.length > 0) {
-        walk(item.children, depth + 1);
-      }
+function escapeLuauStr(val) {
+  const s = String(val ?? "");
+  let out = '"';
+  for (let i = 0; i < s.length; i++) {
+    const ch = s[i];
+    const code = s.charCodeAt(i);
+    if (ch === "\\") out += "\\\\";
+    else if (ch === '"') out += '\\"';
+    else if (ch === "\n") out += "\\n";
+    else if (ch === "\r") out += "\\r";
+    else if (ch === "\t") out += "\\t";
+    else if (code < 32 || code === 127) {
+      out += "\\" + String(code).padStart(3, "0");
+    } else {
+      out += ch;
     }
   }
-  walk(nodes, 0);
-  treeView.innerHTML = "";
-  treeView.appendChild(frag);
+  return out + '"';
 }
 
-function parseNumber(val, fallback) {
-  if (val === undefined || val === null || val === "") return fallback ?? 0;
-  const n = Number(String(val).trim());
-  return Number.isFinite(n) ? n : (fallback ?? 0);
+function toLuauLongBlock(val) {
+  const s = String(val ?? "").replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  let level = 0;
+  while (s.includes("]" + "=".repeat(level) + "]")) {
+    level++;
+  }
+  return "[" + "=".repeat(level) + "[\n" + s + "]" + "=".repeat(level) + "]";
 }
 
-function fmtNum(n) {
+function xmlEscape(val) {
+  return String(val ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function numFmt(n) {
   if (!Number.isFinite(n)) return "0";
-  const rounded = Math.round(n * 1e6) / 1e6;
-  return String(rounded);
+  if (Object.is(n, -0)) return "0";
+  const r = Math.round(n * 1e6) / 1e6;
+  return String(r);
 }
 
-function color3FromUint8(rawInt) {
-  const u = (Number(rawInt) >>> 0);
-  const r = (u >> 16) & 0xff;
-  const g = (u >> 8) & 0xff;
-  const b = u & 0xff;
-  return `Color3.fromRGB(${r}, ${g}, ${b})`;
+function parseNum(v, def) {
+  if (v === null || v === undefined || v === "") return def ?? 0;
+  const n = Number(String(v).trim());
+  return Number.isFinite(n) ? n : (def ?? 0);
 }
 
-function parseXmlProperty(propEl) {
-  const tag = (propEl.tagName || "").toLowerCase();
-  const propName = propEl.getAttribute("name");
-  if (!propName || SKIP_PROPS.has(propName)) {
-    return null;
+function formatEnumLuau(propName, rawIntOrName) {
+  if (typeof rawIntOrName === "string" && rawIntOrName.startsWith("Enum.")) {
+    return rawIntOrName;
   }
-
-  const text = (propEl.textContent ?? "").trim();
-
-  if (tag === "string" || tag === "protectedstring" || tag === "content" || tag === "binarystring" || tag === "sharedstring") {
-    const rawVal = propEl.textContent ?? "";
-    return { name: propName, kind: tag, value: rawVal, luau: escapeLuauString(rawVal) };
+  const enumType = ENUM_CLASS_MAP[propName];
+  if (enumType && typeof rawIntOrName === "string" && /^[A-Za-z_][A-Za-z0-9_]*$/.test(rawIntOrName)) {
+    return `Enum.${enumType}.${rawIntOrName}`;
   }
-
-  if (tag === "bool") {
-    const boolVal = text.toLowerCase() === "true";
-    return { name: propName, kind: tag, value: boolVal, luau: boolVal ? "true" : "false" };
-  }
-
-  if (tag === "int" || tag === "int64") {
-    const n = Math.trunc(parseNumber(text, 0));
-    return { name: propName, kind: tag, value: n, luau: String(n) };
-  }
-
-  if (tag === "float" || tag === "double") {
-    const n = parseNumber(text, 0);
-    return { name: propName, kind: tag, value: n, luau: fmtNum(n) };
-  }
-
-  if (tag === "color3uint8") {
-    const n = parseNumber(text, 0);
-    return { name: propName, kind: tag, value: n, luau: color3FromUint8(n) };
-  }
-
-  if (tag === "color3") {
-    const rEl = propEl.querySelector(":scope > R");
-    const gEl = propEl.querySelector(":scope > G");
-    const bEl = propEl.querySelector(":scope > B");
-    if (rEl && gEl && bEl) {
-      return {
-        name: propName,
-        kind: tag,
-        luau: `Color3.new(${fmtNum(parseNumber(rEl.textContent, 0))}, ${fmtNum(parseNumber(gEl.textContent, 0))}, ${fmtNum(parseNumber(bEl.textContent, 0))})`
-      };
-    }
-    const parts = text.split(/[,\s]+/).filter(Boolean);
-    return {
-      name: propName,
-      kind: tag,
-      luau: `Color3.new(${fmtNum(parseNumber(parts[0], 0))}, ${fmtNum(parseNumber(parts[1], 0))}, ${fmtNum(parseNumber(parts[2], 0))})`
-    };
-  }
-
-  if (tag === "udim") {
-    const s = parseNumber(propEl.querySelector(":scope > S")?.textContent, 0);
-    const o = Math.trunc(parseNumber(propEl.querySelector(":scope > O")?.textContent, 0));
-    return { name: propName, kind: tag, luau: `UDim.new(${fmtNum(s)}, ${o})` };
-  }
-
-  if (tag === "udim2") {
-    const xs = parseNumber(propEl.querySelector(":scope > XS")?.textContent, 0);
-    const xo = Math.trunc(parseNumber(propEl.querySelector(":scope > XO")?.textContent, 0));
-    const ys = parseNumber(propEl.querySelector(":scope > YS")?.textContent, 0);
-    const yo = Math.trunc(parseNumber(propEl.querySelector(":scope > YO")?.textContent, 0));
-    return {
-      name: propName,
-      kind: tag,
-      luau: `UDim2.new(${fmtNum(xs)}, ${xo}, ${fmtNum(ys)}, ${yo})`
-    };
-  }
-
-  if (tag === "vector2") {
-    const x = parseNumber(propEl.querySelector(":scope > X")?.textContent, 0);
-    const y = parseNumber(propEl.querySelector(":scope > Y")?.textContent, 0);
-    return { name: propName, kind: tag, luau: `Vector2.new(${fmtNum(x)}, ${fmtNum(y)})` };
-  }
-
-  if (tag === "vector3") {
-    const x = parseNumber(propEl.querySelector(":scope > X")?.textContent, 0);
-    const y = parseNumber(propEl.querySelector(":scope > Y")?.textContent, 0);
-    const z = parseNumber(propEl.querySelector(":scope > Z")?.textContent, 0);
-    return { name: propName, kind: tag, luau: `Vector3.new(${fmtNum(x)}, ${fmtNum(y)}, ${fmtNum(z)})` };
-  }
-
-  if (tag === "cframe" || tag === "coordinateframe") {
-    const x = parseNumber(propEl.querySelector(":scope > X")?.textContent, 0);
-    const y = parseNumber(propEl.querySelector(":scope > Y")?.textContent, 0);
-    const z = parseNumber(propEl.querySelector(":scope > Z")?.textContent, 0);
-    const r00 = parseNumber(propEl.querySelector(":scope > R00")?.textContent, 1);
-    const r01 = parseNumber(propEl.querySelector(":scope > R01")?.textContent, 0);
-    const r02 = parseNumber(propEl.querySelector(":scope > R02")?.textContent, 0);
-    const r10 = parseNumber(propEl.querySelector(":scope > R10")?.textContent, 0);
-    const r11 = parseNumber(propEl.querySelector(":scope > R11")?.textContent, 1);
-    const r12 = parseNumber(propEl.querySelector(":scope > R12")?.textContent, 0);
-    const r20 = parseNumber(propEl.querySelector(":scope > R20")?.textContent, 0);
-    const r21 = parseNumber(propEl.querySelector(":scope > R21")?.textContent, 0);
-    const r22 = parseNumber(propEl.querySelector(":scope > R22")?.textContent, 1);
-    return {
-      name: propName,
-      kind: tag,
-      luau: `CFrame.new(${fmtNum(x)}, ${fmtNum(y)}, ${fmtNum(z)}, ${fmtNum(r00)}, ${fmtNum(r01)}, ${fmtNum(r02)}, ${fmtNum(r10)}, ${fmtNum(r11)}, ${fmtNum(r12)}, ${fmtNum(r20)}, ${fmtNum(r21)}, ${fmtNum(r22)})`
-    };
-  }
-
-  if (tag === "token") {
-    const n = Math.trunc(parseNumber(text, 0));
-    return { name: propName, kind: tag, value: n, luau: String(n) };
-  }
-
-  if (tag === "ref") {
-    return null;
-  }
-
-  if (text.length > 0) {
-    return { name: propName, kind: tag, value: text, luau: escapeLuauString(text) };
-  }
-
-  return null;
+  return String(Math.trunc(parseNum(rawIntOrName, 0)));
 }
 
-function parseXmlItem(itemEl) {
-  const className = itemEl.getAttribute("class") || "Folder";
-  const propsMap = {};
-  const propList = [];
+function decompressLz4(src, targetLen) {
+  const dst = new Uint8Array(targetLen);
+  let sp = 0;
+  let dp = 0;
+  const srcLen = src.length;
 
-  const propsContainer = Array.from(itemEl.children).find(
-    (el) => (el.tagName || "").toLowerCase() === "properties"
-  );
-
-  if (propsContainer) {
-    for (const child of Array.from(propsContainer.children)) {
-      const parsed = parseXmlProperty(child);
-      if (parsed) {
-        propsMap[parsed.name] = parsed.value;
-        propList.push(parsed);
-      }
-    }
-  }
-
-  const children = [];
-  for (const child of Array.from(itemEl.children)) {
-    if ((child.tagName || "").toLowerCase() === "item") {
-      children.push(parseXmlItem(child));
-    }
-  }
-
-  return {
-    className,
-    props: propsMap,
-    propList,
-    children
-  };
-}
-
-function parseRbxmxXml(xmlText) {
-  const parser = new DOMParser();
-  const doc = parser.parseFromString(xmlText, "application/xml");
-  if (doc.querySelector("parsererror")) {
-    throw new Error("Malformed XML structure in model file.");
-  }
-  const root = doc.querySelector("roblox");
-  if (!root) {
-    throw new Error("Missing <roblox> root tag.");
-  }
-  const topItems = Array.from(root.children).filter(
-    (el) => (el.tagName || "").toLowerCase() === "item"
-  );
-  return topItems.map(parseXmlItem);
-}
-
-function decompressLz4Block(src, expectedUncompressedSize) {
-  const out = new Uint8Array(expectedUncompressedSize);
-  let sPos = 0;
-  let dPos = 0;
-  const len = src.length;
-
-  while (sPos < len) {
-    const token = src[sPos++];
-    let litLen = token >> 4;
+  while (sp < srcLen) {
+    const token = src[sp++];
+    let litLen = token >>> 4;
     if (litLen === 15) {
-      while (sPos < len) {
-        const extra = src[sPos++];
-        litLen += extra;
-        if (extra !== 255) break;
+      while (sp < srcLen) {
+        const b = src[sp++];
+        litLen += b;
+        if (b !== 255) break;
       }
     }
 
     if (litLen > 0) {
-      if (sPos + litLen > len || dPos + litLen > out.length) {
-        throw new Error("LZ4 literal overrun while decompressing binary RBXM chunk.");
+      if (sp + litLen > srcLen || dp + litLen > dst.length) {
+        throw new Error("LZ4 literal length exceeds buffer bounds.");
       }
-      out.set(src.subarray(sPos, sPos + litLen), dPos);
-      sPos += litLen;
-      dPos += litLen;
+      dst.set(src.subarray(sp, sp + litLen), dp);
+      sp += litLen;
+      dp += litLen;
     }
 
-    if (sPos >= len && dPos === out.length) {
+    if (sp >= srcLen && dp >= dst.length) {
       break;
     }
 
-    if (sPos + 2 > len) {
-      throw new Error("LZ4 match offset truncated in binary RBXM chunk.");
+    if (sp + 2 > srcLen) {
+      throw new Error("LZ4 sequence missing offset bytes.");
     }
 
-    const offset = src[sPos] | (src[sPos + 1] << 8);
-    sPos += 2;
-
-    if (offset === 0 || dPos < offset) {
-      throw new Error("Invalid LZ4 back-reference offset in binary RBXM chunk.");
+    const offset = src[sp] | (src[sp + 1] << 8);
+    sp += 2;
+    if (offset === 0 || dp < offset) {
+      throw new Error("LZ4 invalid back-reference offset.");
     }
 
     let matchLen = (token & 0x0f) + 4;
     if ((token & 0x0f) === 15) {
-      while (sPos < len) {
-        const extra = src[sPos++];
-        matchLen += extra;
-        if (extra !== 255) break;
+      while (sp < srcLen) {
+        const b = src[sp++];
+        matchLen += b;
+        if (b !== 255) break;
       }
     }
 
-    let matchPos = dPos - offset;
+    let mp = dp - offset;
     for (let i = 0; i < matchLen; i++) {
-      if (dPos >= out.length) break;
-      out[dPos++] = out[matchPos++];
+      if (dp >= dst.length) break;
+      dst[dp++] = dst[mp++];
     }
   }
 
-  return out;
+  return dst;
 }
 
-function readChunkPayload(bytes, offset, length) {
-  if (length === 0) {
-    return new Uint8Array(0);
+function extractBinaryChunkPayload(bytes, offset, totalLen) {
+  if (totalLen === 0) {
+    return { data: new Uint8Array(0), compression: "NONE" };
   }
-  if (offset + length > bytes.length) {
-    throw new Error("Unexpected end of binary RBXM stream.");
+  if (offset + totalLen > bytes.length) {
+    throw new Error("Binary RBXM chunk extends past end of file.");
   }
-  const view = new DataView(bytes.buffer, bytes.byteOffset + offset, length);
-  const compressedLen = view.getUint32(0, true);
-  const uncompressedLen = view.getUint32(4, true);
-  const reserved = view.getUint32(8, true);
+  const view = new DataView(bytes.buffer, bytes.byteOffset + offset, totalLen);
+  const compLen = view.getUint32(0, true);
+  const uncompLen = view.getUint32(4, true);
 
-  if (compressedLen === 0) {
-    const rawStart = offset + 12;
-    const rawLen = Math.min(uncompressedLen, length - 12);
-    return bytes.slice(rawStart, rawStart + rawLen);
-  }
-
-  const compStart = offset + 12;
-  const compEnd = Math.min(offset + length, compStart + compressedLen);
-  const compSlice = bytes.subarray(compStart, compEnd);
-
-  if (compressedLen === uncompressedLen) {
-    return compSlice.slice(0, uncompressedLen);
+  if (compLen === 0) {
+    const start = offset + 12;
+    const len = Math.min(uncompLen, totalLen - 12);
+    return { data: bytes.slice(start, start + len), compression: "RAW" };
   }
 
-  return decompressLz4Block(compSlice, uncompressedLen);
+  const start = offset + 12;
+  const end = Math.min(offset + totalLen, start + compLen);
+  const slice = bytes.subarray(start, end);
+
+  if (compLen >= 4 && slice[0] === 0x28 && slice[1] === 0xb5 && slice[2] === 0x2f && slice[3] === 0xfd) {
+    throw new Error("ZSTD compressed RBXM chunk detected. Convert via Roblox Studio or LZ4 packer first.");
+  }
+
+  if (compLen === uncompLen) {
+    return { data: slice.slice(0, uncompLen), compression: "STORED" };
+  }
+
+  return { data: decompressLz4(slice, uncompLen), compression: "LZ4" };
 }
 
-function untransformInt32Array(buf, offset, count) {
-  const result = new Int32Array(count);
+function readInterleavedInt32(buf, offset, count) {
+  const out = new Int32Array(count);
   for (let i = 0; i < count; i++) {
     let u = 0;
     for (let b = 0; b < 4; b++) {
       u |= buf[offset + b * count + i] << (b * 8);
     }
-    result[i] = (u >>> 1) ^ -(u & 1);
+    out[i] = (u >>> 1) ^ -(u & 1);
   }
-  return result;
+  return out;
 }
 
-function untransformFloat32Array(buf, offset, count) {
-  const result = new Float32Array(count);
-  const outBytes = new Uint8Array(result.buffer);
+function readInterleavedUint32(buf, offset, count) {
+  const out = new Uint32Array(count);
+  for (let i = 0; i < count; i++) {
+    let u = 0;
+    for (let b = 0; b < 4; b++) {
+      u |= buf[offset + b * count + i] << (b * 8);
+    }
+    out[i] = u >>> 0;
+  }
+  return out;
+}
+
+function readInterleavedInt64(buf, offset, count) {
+  const out = new Array(count);
+  for (let i = 0; i < count; i++) {
+    let lo = 0;
+    let hi = 0;
+    for (let b = 0; b < 4; b++) {
+      lo |= buf[offset + b * count + i] << (b * 8);
+    }
+    for (let b = 4; b < 8; b++) {
+      hi |= buf[offset + b * count + i] << ((b - 4) * 8);
+    }
+    const u = (BigInt(hi >>> 0) << 32n) | BigInt(lo >>> 0);
+    const signed = (u >> 1n) ^ -(u & 1n);
+    out[i] = signed.toString();
+  }
+  return out;
+}
+
+function readInterleavedFloat32(buf, offset, count) {
+  const out = new Float32Array(count);
+  const raw = new Uint8Array(out.buffer);
   for (let i = 0; i < count; i++) {
     let u = 0;
     for (let b = 0; b < 4; b++) {
       u |= buf[offset + b * count + i] << (b * 8);
     }
     const sign = u >>> 31;
-    const shifted = ((u << 1) | sign) >>> 0;
+    const rotated = ((u << 1) | sign) >>> 0;
     const idx = i * 4;
-    outBytes[idx] = shifted & 0xff;
-    outBytes[idx + 1] = (shifted >>> 8) & 0xff;
-    outBytes[idx + 2] = (shifted >>> 16) & 0xff;
-    outBytes[idx + 3] = (shifted >>> 24) & 0xff;
+    raw[idx] = rotated & 0xff;
+    raw[idx + 1] = (rotated >>> 8) & 0xff;
+    raw[idx + 2] = (rotated >>> 16) & 0xff;
+    raw[idx + 3] = (rotated >>> 24) & 0xff;
   }
-  return result;
+  return out;
 }
 
-function readBinaryString(buf, posObj) {
-  if (posObj.pos + 4 > buf.length) {
-    throw new Error("Truncated binary string length.");
+function readInterleavedFloat64(buf, offset, count) {
+  const out = new Float64Array(count);
+  const raw = new Uint8Array(out.buffer);
+  for (let i = 0; i < count; i++) {
+    for (let b = 0; b < 8; b++) {
+      raw[i * 8 + b] = buf[offset + b * count + i];
+    }
   }
-  const view = new DataView(buf.buffer, buf.byteOffset + posObj.pos, 4);
-  const len = view.getUint32(0, true);
-  posObj.pos += 4;
-  if (posObj.pos + len > buf.length) {
-    throw new Error("Truncated binary string payload.");
+  return out;
+}
+
+function readBinStr(buf, cursor) {
+  if (cursor.pos + 4 > buf.length) {
+    throw new Error("Binary string length out of range.");
   }
-  const slice = buf.subarray(posObj.pos, posObj.pos + len);
-  posObj.pos += len;
+  const len = new DataView(buf.buffer, buf.byteOffset + cursor.pos, 4).getUint32(0, true);
+  cursor.pos += 4;
+  if (cursor.pos + len > buf.length) {
+    throw new Error("Binary string content out of range.");
+  }
+  const slice = buf.subarray(cursor.pos, cursor.pos + len);
+  cursor.pos += len;
   return new TextDecoder("utf-8", { fatal: false }).decode(slice);
 }
 
-function decodeBinaryPropertyArray(payload, posObj, propType, instanceCount) {
-  const propList = new Array(instanceCount).fill(null);
+function readBinBytes(buf, cursor) {
+  if (cursor.pos + 4 > buf.length) {
+    throw new Error("Binary byte array length out of range.");
+  }
+  const len = new DataView(buf.buffer, buf.byteOffset + cursor.pos, 4).getUint32(0, true);
+  cursor.pos += 4;
+  if (cursor.pos + len > buf.length) {
+    throw new Error("Binary byte array content out of range.");
+  }
+  const slice = buf.slice(cursor.pos, cursor.pos + len);
+  cursor.pos += len;
+  return slice;
+}
+
+function rotationMatrixFromOrientId(id) {
+  const mats = {
+    0x02: [1, 0, 0, 0, 1, 0, 0, 0, 1],
+    0x03: [1, 0, 0, 0, 0, -1, 0, 1, 0],
+    0x05: [1, 0, 0, 0, -1, 0, 0, 0, -1],
+    0x06: [1, 0, 0, 0, 0, 1, 0, -1, 0],
+    0x07: [0, 1, 0, 1, 0, 0, 0, 0, -1],
+    0x09: [0, 0, 1, 1, 0, 0, 0, 1, 0],
+    0x0a: [0, -1, 0, 1, 0, 0, 0, 0, 1],
+    0x0c: [0, 0, -1, 1, 0, 0, 0, -1, 0],
+    0x0d: [0, 1, 0, 0, 0, 1, 1, 0, 0],
+    0x0e: [0, 0, -1, 0, 1, 0, 1, 0, 0],
+    0x10: [0, -1, 0, 0, 0, -1, 1, 0, 0],
+    0x11: [0, 0, 1, 0, -1, 0, 1, 0, 0],
+    0x14: [-1, 0, 0, 0, 1, 0, 0, 0, -1],
+    0x15: [-1, 0, 0, 0, 0, 1, 0, 1, 0],
+    0x17: [-1, 0, 0, 0, -1, 0, 0, 0, 1],
+    0x18: [-1, 0, 0, 0, 0, -1, 0, -1, 0],
+    0x19: [0, 1, 0, -1, 0, 0, 0, 0, 1],
+    0x1b: [0, 0, -1, -1, 0, 0, 0, 1, 0],
+    0x1c: [0, -1, 0, -1, 0, 0, 0, 0, -1],
+    0x1e: [0, 0, 1, -1, 0, 0, 0, -1, 0],
+    0x1f: [0, 1, 0, 0, 0, -1, -1, 0, 0],
+    0x20: [0, 0, 1, 0, 1, 0, -1, 0, 0],
+    0x22: [0, -1, 0, 0, 0, 1, -1, 0, 0],
+    0x23: [0, 0, -1, 0, -1, 0, -1, 0, 0]
+  };
+  return mats[id] || [1, 0, 0, 0, 1, 0, 0, 0, 1];
+}
+
+function decodeBinaryProperties(payload, cursor, propName, propType, count, sharedStrings) {
+  const results = new Array(count).fill(null);
 
   if (propType === 0x01) {
-    for (let i = 0; i < instanceCount; i++) {
-      const strVal = readBinaryString(payload, posObj);
-      propList[i] = { kind: "string", value: strVal, luau: escapeLuauString(strVal) };
+    for (let i = 0; i < count; i++) {
+      const s = readBinStr(payload, cursor);
+      results[i] = {
+        name: propName,
+        xmlType: propName === "Source" ? "ProtectedString" : "string",
+        raw: s,
+        luau: escapeLuauStr(s)
+      };
     }
-    return propList;
+    return results;
   }
 
   if (propType === 0x02) {
-    for (let i = 0; i < instanceCount; i++) {
-      const b = payload[posObj.pos++] !== 0;
-      propList[i] = { kind: "bool", value: b, luau: b ? "true" : "false" };
+    for (let i = 0; i < count; i++) {
+      const b = payload[cursor.pos++] !== 0;
+      results[i] = {
+        name: propName,
+        xmlType: "bool",
+        raw: b,
+        luau: b ? "true" : "false"
+      };
     }
-    return propList;
+    return results;
   }
 
   if (propType === 0x03) {
-    const arr = untransformInt32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    for (let i = 0; i < instanceCount; i++) {
-      propList[i] = { kind: "int", value: arr[i], luau: String(arr[i]) };
+    const arr = readInterleavedInt32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    for (let i = 0; i < count; i++) {
+      results[i] = {
+        name: propName,
+        xmlType: "int",
+        raw: arr[i],
+        luau: String(arr[i])
+      };
     }
-    return propList;
+    return results;
   }
 
   if (propType === 0x04) {
-    const arr = untransformFloat32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    for (let i = 0; i < instanceCount; i++) {
-      propList[i] = { kind: "float", value: arr[i], luau: fmtNum(arr[i]) };
+    const arr = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    for (let i = 0; i < count; i++) {
+      results[i] = {
+        name: propName,
+        xmlType: "float",
+        raw: arr[i],
+        luau: numFmt(arr[i])
+      };
     }
-    return propList;
+    return results;
   }
 
   if (propType === 0x05) {
-    const arr = new Float64Array(instanceCount);
-    const outBytes = new Uint8Array(arr.buffer);
-    for (let i = 0; i < instanceCount; i++) {
-      for (let b = 0; b < 8; b++) {
-        outBytes[i * 8 + b] = payload[posObj.pos + b * instanceCount + i];
-      }
+    const arr = readInterleavedFloat64(payload, cursor.pos, count);
+    cursor.pos += count * 8;
+    for (let i = 0; i < count; i++) {
+      results[i] = {
+        name: propName,
+        xmlType: "double",
+        raw: arr[i],
+        luau: numFmt(arr[i])
+      };
     }
-    posObj.pos += instanceCount * 8;
-    for (let i = 0; i < instanceCount; i++) {
-      propList[i] = { kind: "double", value: arr[i], luau: fmtNum(arr[i]) };
-    }
-    return propList;
+    return results;
   }
 
   if (propType === 0x06) {
-    const arr = untransformInt32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    for (let i = 0; i < instanceCount; i++) {
-      const u = arr[i] >>> 0;
-      const s = ((u << 1) | (u >>> 31)) >>> 0;
-      const v = s >= 0x80000000 ? s - 0x100000000 : s;
-      propList[i] = { kind: "int64", value: v, luau: String(v) };
+    const sArr = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    const oArr = readInterleavedInt32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    for (let i = 0; i < count; i++) {
+      results[i] = {
+        name: propName,
+        xmlType: "UDim",
+        raw: { S: sArr[i], O: oArr[i] },
+        luau: `UDim.new(${numFmt(sArr[i])}, ${oArr[i]})`
+      };
     }
-    return propList;
+    return results;
   }
 
   if (propType === 0x07) {
-    for (let i = 0; i < instanceCount; i++) {
-      readBinaryString(payload, posObj);
+    const xsArr = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    const ysArr = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    const xoArr = readInterleavedInt32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    const yoArr = readInterleavedInt32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    for (let i = 0; i < count; i++) {
+      results[i] = {
+        name: propName,
+        xmlType: "UDim2",
+        raw: { XS: xsArr[i], XO: xoArr[i], YS: ysArr[i], YO: yoArr[i] },
+        luau: `UDim2.new(${numFmt(xsArr[i])}, ${xoArr[i]}, ${numFmt(ysArr[i])}, ${yoArr[i]})`
+      };
     }
-    return propList;
+    return results;
   }
 
   if (propType === 0x08) {
-    const xsArr = untransformFloat32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    const ysArr = untransformFloat32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    const xoArr = untransformInt32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    const yoArr = untransformInt32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    for (let i = 0; i < instanceCount; i++) {
-      propList[i] = {
-        kind: "udim2",
-        luau: `UDim2.new(${fmtNum(xsArr[i])}, ${xoArr[i]}, ${fmtNum(ysArr[i])}, ${yoArr[i]})`
+    const view = new DataView(payload.buffer, payload.byteOffset);
+    for (let i = 0; i < count; i++) {
+      const ox = view.getFloat32(cursor.pos, true);
+      const oy = view.getFloat32(cursor.pos + 4, true);
+      const oz = view.getFloat32(cursor.pos + 8, true);
+      const dx = view.getFloat32(cursor.pos + 12, true);
+      const dy = view.getFloat32(cursor.pos + 16, true);
+      const dz = view.getFloat32(cursor.pos + 20, true);
+      cursor.pos += 24;
+      results[i] = {
+        name: propName,
+        xmlType: "Ray",
+        raw: { ox, oy, oz, dx, dy, dz },
+        luau: `Ray.new(Vector3.new(${numFmt(ox)}, ${numFmt(oy)}, ${numFmt(oz)}), Vector3.new(${numFmt(dx)}, ${numFmt(dy)}, ${numFmt(dz)}))`
       };
     }
-    return propList;
+    return results;
   }
 
   if (propType === 0x09) {
-    const sArr = untransformFloat32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    const oArr = untransformInt32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    for (let i = 0; i < instanceCount; i++) {
-      propList[i] = {
-        kind: "udim",
-        luau: `UDim.new(${fmtNum(sArr[i])}, ${oArr[i]})`
+    for (let i = 0; i < count; i++) {
+      const mask = payload[cursor.pos++];
+      const faces = [];
+      if (mask & 1) faces.push("Enum.NormalId.Right");
+      if (mask & 2) faces.push("Enum.NormalId.Top");
+      if (mask & 4) faces.push("Enum.NormalId.Back");
+      if (mask & 8) faces.push("Enum.NormalId.Left");
+      if (mask & 16) faces.push("Enum.NormalId.Bottom");
+      if (mask & 32) faces.push("Enum.NormalId.Front");
+      results[i] = {
+        name: propName,
+        xmlType: "Faces",
+        raw: mask,
+        luau: `Faces.new(${faces.join(", ")})`
       };
     }
-    return propList;
+    return results;
+  }
+
+  if (propType === 0x0a) {
+    for (let i = 0; i < count; i++) {
+      const mask = payload[cursor.pos++];
+      const axes = [];
+      if (mask & 1) axes.push("Enum.Axis.X");
+      if (mask & 2) axes.push("Enum.Axis.Y");
+      if (mask & 4) axes.push("Enum.Axis.Z");
+      results[i] = {
+        name: propName,
+        xmlType: "Axes",
+        raw: mask,
+        luau: `Axes.new(${axes.join(", ")})`
+      };
+    }
+    return results;
+  }
+
+  if (propType === 0x0b) {
+    const arr = readInterleavedUint32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    for (let i = 0; i < count; i++) {
+      results[i] = {
+        name: propName,
+        xmlType: "BrickColor",
+        raw: arr[i],
+        luau: `BrickColor.new(${arr[i]})`
+      };
+    }
+    return results;
+  }
+
+  if (propType === 0x0c) {
+    const rArr = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    const gArr = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    const bArr = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    for (let i = 0; i < count; i++) {
+      results[i] = {
+        name: propName,
+        xmlType: "Color3",
+        raw: { R: rArr[i], G: gArr[i], B: bArr[i] },
+        luau: `Color3.new(${numFmt(rArr[i])}, ${numFmt(gArr[i])}, ${numFmt(bArr[i])})`
+      };
+    }
+    return results;
+  }
+
+  if (propType === 0x0d) {
+    const xArr = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    const yArr = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    for (let i = 0; i < count; i++) {
+      results[i] = {
+        name: propName,
+        xmlType: "Vector2",
+        raw: { X: xArr[i], Y: yArr[i] },
+        luau: `Vector2.new(${numFmt(xArr[i])}, ${numFmt(yArr[i])})`
+      };
+    }
+    return results;
   }
 
   if (propType === 0x0e) {
-    const xArr = untransformFloat32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    const yArr = untransformFloat32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    for (let i = 0; i < instanceCount; i++) {
-      propList[i] = {
-        kind: "vector2",
-        luau: `Vector2.new(${fmtNum(xArr[i])}, ${fmtNum(yArr[i])})`
+    const xArr = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    const yArr = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    const zArr = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    for (let i = 0; i < count; i++) {
+      results[i] = {
+        name: propName,
+        xmlType: "Vector3",
+        raw: { X: xArr[i], Y: yArr[i], Z: zArr[i] },
+        luau: `Vector3.new(${numFmt(xArr[i])}, ${numFmt(yArr[i])}, ${numFmt(zArr[i])})`
       };
     }
-    return propList;
-  }
-
-  if (propType === 0x0f) {
-    const xArr = untransformFloat32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    const yArr = untransformFloat32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    const zArr = untransformFloat32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    for (let i = 0; i < instanceCount; i++) {
-      propList[i] = {
-        kind: "vector3",
-        luau: `Vector3.new(${fmtNum(xArr[i])}, ${fmtNum(yArr[i])}, ${fmtNum(zArr[i])})`
-      };
-    }
-    return propList;
+    return results;
   }
 
   if (propType === 0x10) {
-    for (let i = 0; i < instanceCount; i++) {
-      if (posObj.pos + 5 > payload.length) break;
-      const typeByte = payload[posObj.pos++];
-      if (typeByte === 0x00) {
-        const rx = new DataView(payload.buffer, payload.byteOffset + posObj.pos, 4).getFloat32(0, true);
-        const ry = new DataView(payload.buffer, payload.byteOffset + posObj.pos + 4, 4).getFloat32(0, true);
-        const rz = new DataView(payload.buffer, payload.byteOffset + posObj.pos + 8, 4).getFloat32(0, true);
-        posObj.pos += 12;
-        propList[i] = {
-          kind: "cframe",
-          luau: `CFrame.new(${fmtNum(rx)}, ${fmtNum(ry)}, ${fmtNum(rz)})`
-        };
+    const matrices = new Array(count);
+    const view = new DataView(payload.buffer, payload.byteOffset);
+    for (let i = 0; i < count; i++) {
+      const orientId = payload[cursor.pos++];
+      if (orientId === 0x00) {
+        const m = new Array(9);
+        for (let k = 0; k < 9; k++) {
+          m[k] = view.getFloat32(cursor.pos + k * 4, true);
+        }
+        cursor.pos += 36;
+        matrices[i] = m;
       } else {
-        posObj.pos += 12;
-        propList[i] = {
-          kind: "cframe",
-          luau: "CFrame.new(0, 0, 0)"
-        };
+        matrices[i] = rotationMatrixFromOrientId(orientId);
       }
     }
-    const xArr = untransformFloat32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    const yArr = untransformFloat32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    const zArr = untransformFloat32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    for (let i = 0; i < instanceCount; i++) {
-      propList[i] = {
-        kind: "cframe",
-        luau: `CFrame.new(${fmtNum(xArr[i])}, ${fmtNum(yArr[i])}, ${fmtNum(zArr[i])})`
+    const xArr = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    const yArr = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    const zArr = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    for (let i = 0; i < count; i++) {
+      const m = matrices[i];
+      results[i] = {
+        name: propName,
+        xmlType: "CoordinateFrame",
+        raw: { X: xArr[i], Y: yArr[i], Z: zArr[i], M: m },
+        luau: `CFrame.new(${numFmt(xArr[i])}, ${numFmt(yArr[i])}, ${numFmt(zArr[i])}, ${m.map(numFmt).join(", ")})`
       };
     }
-    return propList;
+    return results;
   }
 
   if (propType === 0x12) {
-    const arr = untransformInt32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    for (let i = 0; i < instanceCount; i++) {
-      propList[i] = { kind: "enum", value: arr[i], luau: String(arr[i]) };
+    const arr = readInterleavedUint32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    for (let i = 0; i < count; i++) {
+      results[i] = {
+        name: propName,
+        xmlType: "token",
+        raw: arr[i],
+        luau: formatEnumLuau(propName, arr[i])
+      };
     }
-    return propList;
+    return results;
   }
 
   if (propType === 0x13) {
-    const ids = untransformInt32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
+    const deltas = readInterleavedInt32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
     let acc = 0;
-    for (let i = 0; i < instanceCount; i++) {
-      acc += ids[i];
-      propList[i] = { kind: "ref", value: acc, luau: null };
+    for (let i = 0; i < count; i++) {
+      acc += deltas[i];
+      results[i] = {
+        name: propName,
+        xmlType: "Ref",
+        raw: acc,
+        luau: null
+      };
     }
-    return propList;
+    return results;
+  }
+
+  if (propType === 0x14) {
+    const view = new DataView(payload.buffer, payload.byteOffset);
+    for (let i = 0; i < count; i++) {
+      const x = view.getInt16(cursor.pos, true);
+      const y = view.getInt16(cursor.pos + 2, true);
+      const z = view.getInt16(cursor.pos + 4, true);
+      cursor.pos += 6;
+      results[i] = {
+        name: propName,
+        xmlType: "Vector3int16",
+        raw: { X: x, Y: y, Z: z },
+        luau: `Vector3int16.new(${x}, ${y}, ${z})`
+      };
+    }
+    return results;
+  }
+
+  if (propType === 0x15) {
+    const view = new DataView(payload.buffer, payload.byteOffset);
+    for (let i = 0; i < count; i++) {
+      const kpCount = view.getUint32(cursor.pos, true);
+      cursor.pos += 4;
+      const kps = [];
+      for (let k = 0; k < kpCount; k++) {
+        const t = view.getFloat32(cursor.pos, true);
+        const v = view.getFloat32(cursor.pos + 4, true);
+        const e = view.getFloat32(cursor.pos + 8, true);
+        cursor.pos += 12;
+        kps.push({ t, v, e });
+      }
+      const kpCode = kps.map((p) => `NumberSequenceKeypoint.new(${numFmt(p.t)}, ${numFmt(p.v)}, ${numFmt(p.e)})`).join(", ");
+      results[i] = {
+        name: propName,
+        xmlType: "NumberSequence",
+        raw: kps,
+        luau: `NumberSequence.new({${kpCode}})`
+      };
+    }
+    return results;
+  }
+
+  if (propType === 0x16) {
+    const view = new DataView(payload.buffer, payload.byteOffset);
+    for (let i = 0; i < count; i++) {
+      const kpCount = view.getUint32(cursor.pos, true);
+      cursor.pos += 4;
+      const kps = [];
+      for (let k = 0; k < kpCount; k++) {
+        const t = view.getFloat32(cursor.pos, true);
+        const r = view.getFloat32(cursor.pos + 4, true);
+        const g = view.getFloat32(cursor.pos + 8, true);
+        const b = view.getFloat32(cursor.pos + 12, true);
+        cursor.pos += 20;
+        kps.push({ t, r, g, b });
+      }
+      const kpCode = kps.map((p) => `ColorSequenceKeypoint.new(${numFmt(p.t)}, Color3.new(${numFmt(p.r)}, ${numFmt(p.g)}, ${numFmt(p.b)}))`).join(", ");
+      results[i] = {
+        name: propName,
+        xmlType: "ColorSequence",
+        raw: kps,
+        luau: `ColorSequence.new({${kpCode}})`
+      };
+    }
+    return results;
+  }
+
+  if (propType === 0x17) {
+    const view = new DataView(payload.buffer, payload.byteOffset);
+    for (let i = 0; i < count; i++) {
+      const minV = view.getFloat32(cursor.pos, true);
+      const maxV = view.getFloat32(cursor.pos + 4, true);
+      cursor.pos += 8;
+      results[i] = {
+        name: propName,
+        xmlType: "NumberRange",
+        raw: { min: minV, max: maxV },
+        luau: `NumberRange.new(${numFmt(minV)}, ${numFmt(maxV)})`
+      };
+    }
+    return results;
+  }
+
+  if (propType === 0x18) {
+    const x0 = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    const y0 = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    const x1 = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    const y1 = readInterleavedFloat32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    for (let i = 0; i < count; i++) {
+      results[i] = {
+        name: propName,
+        xmlType: "Rect2D",
+        raw: { x0: x0[i], y0: y0[i], x1: x1[i], y1: y1[i] },
+        luau: `Rect.new(${numFmt(x0[i])}, ${numFmt(y0[i])}, ${numFmt(x1[i])}, ${numFmt(y1[i])})`
+      };
+    }
+    return results;
+  }
+
+  if (propType === 0x19) {
+    const view = new DataView(payload.buffer, payload.byteOffset);
+    for (let i = 0; i < count; i++) {
+      const custom = payload[cursor.pos++];
+      if (custom !== 0) {
+        const d = view.getFloat32(cursor.pos, true);
+        const f = view.getFloat32(cursor.pos + 4, true);
+        const e = view.getFloat32(cursor.pos + 8, true);
+        const fw = view.getFloat32(cursor.pos + 12, true);
+        const ew = view.getFloat32(cursor.pos + 16, true);
+        cursor.pos += 20;
+        results[i] = {
+          name: propName,
+          xmlType: "PhysicalProperties",
+          raw: { custom: true, d, f, e, fw, ew },
+          luau: `PhysicalProperties.new(${numFmt(d)}, ${numFmt(f)}, ${numFmt(e)}, ${numFmt(fw)}, ${numFmt(ew)})`
+        };
+      } else {
+        results[i] = {
+          name: propName,
+          xmlType: "PhysicalProperties",
+          raw: { custom: false },
+          luau: null
+        };
+      }
+    }
+    return results;
   }
 
   if (propType === 0x1a) {
-    const rArr = untransformFloat32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    const gArr = untransformFloat32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    const bArr = untransformFloat32Array(payload, posObj.pos, instanceCount);
-    posObj.pos += instanceCount * 4;
-    for (let i = 0; i < instanceCount; i++) {
-      propList[i] = {
-        kind: "color3",
-        luau: `Color3.new(${fmtNum(rArr[i])}, ${fmtNum(gArr[i])}, ${fmtNum(bArr[i])})`
+    const rArr = payload.subarray(cursor.pos, cursor.pos + count);
+    cursor.pos += count;
+    const gArr = payload.subarray(cursor.pos, cursor.pos + count);
+    cursor.pos += count;
+    const bArr = payload.subarray(cursor.pos, cursor.pos + count);
+    cursor.pos += count;
+    for (let i = 0; i < count; i++) {
+      const r = rArr[i] ?? 0;
+      const g = gArr[i] ?? 0;
+      const b = bArr[i] ?? 0;
+      const packed = ((0xff << 24) | (r << 16) | (g << 8) | b) >>> 0;
+      results[i] = {
+        name: propName,
+        xmlType: "Color3uint8",
+        raw: packed,
+        luau: `Color3.fromRGB(${r}, ${g}, ${b})`
       };
     }
-    return propList;
+    return results;
   }
 
   if (propType === 0x1b) {
-    const rArr = payload.subarray(posObj.pos, posObj.pos + instanceCount);
-    posObj.pos += instanceCount;
-    const gArr = payload.subarray(posObj.pos, posObj.pos + instanceCount);
-    posObj.pos += instanceCount;
-    const bArr = payload.subarray(posObj.pos, posObj.pos + instanceCount);
-    posObj.pos += instanceCount;
-    for (let i = 0; i < instanceCount; i++) {
-      propList[i] = {
-        kind: "color3",
-        luau: `Color3.fromRGB(${rArr[i] ?? 0}, ${gArr[i] ?? 0}, ${bArr[i] ?? 0})`
+    const arr = readInterleavedInt64(payload, cursor.pos, count);
+    cursor.pos += count * 8;
+    for (let i = 0; i < count; i++) {
+      results[i] = {
+        name: propName,
+        xmlType: "int64",
+        raw: arr[i],
+        luau: String(arr[i])
       };
     }
-    return propList;
+    return results;
+  }
+
+  if (propType === 0x1c) {
+    const indices = readInterleavedUint32(payload, cursor.pos, count);
+    cursor.pos += count * 4;
+    for (let i = 0; i < count; i++) {
+      const str = sharedStrings[indices[i]] ?? "";
+      results[i] = {
+        name: propName,
+        xmlType: "SharedString",
+        raw: str,
+        luau: escapeLuauStr(str)
+      };
+    }
+    return results;
+  }
+
+  if (propType === 0x1d) {
+    for (let i = 0; i < count; i++) {
+      const s = readBinStr(payload, cursor);
+      results[i] = {
+        name: propName,
+        xmlType: "BinaryString",
+        raw: s,
+        luau: null
+      };
+    }
+    return results;
+  }
+
+  if (propType === 0x1e) {
+    const cframeType = payload[cursor.pos++];
+    const cframes = decodeBinaryProperties(payload, cursor, propName, cframeType, count, sharedStrings);
+    const markerType = payload[cursor.pos++];
+    if (markerType === 0x02) {
+      for (let i = 0; i < count; i++) {
+        const present = payload[cursor.pos++] !== 0;
+        results[i] = present && cframes ? cframes[i] : null;
+      }
+    }
+    return results;
   }
 
   return null;
@@ -1186,434 +1537,1128 @@ function decodeBinaryPropertyArray(payload, posObj, propType, instanceCount) {
 
 function parseBinaryRbxm(bytes) {
   if (bytes.length < 32) {
-    throw new Error("Binary RBXM file header is too short.");
+    throw new Error("Binary RBXM file is smaller than 32-byte header.");
   }
-  const magic = new TextDecoder("latin1").decode(bytes.slice(0, 14));
-  if (!magic.startsWith("<roblox!")) {
-    throw new Error("Invalid binary RBXM header signature.");
+  const sig = new TextDecoder("latin1").decode(bytes.subarray(0, 14));
+  if (!sig.startsWith("<roblox!")) {
+    throw new Error("Invalid binary RBXM signature.");
   }
 
-  const headerView = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
-  const declaredClasses = headerView.getInt32(16, true);
-  const declaredInstances = headerView.getInt32(20, true);
+  const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  const version = view.getUint16(14, true);
+  const classCount = view.getInt32(16, true);
+  const instanceCount = view.getInt32(20, true);
 
-  let cursor = 32;
-  const classDescriptors = new Map();
-  const nodesByRef = new Map();
+  let pos = 32;
+  const classMap = new Map();
+  const refMap = new Map();
   const allNodes = [];
-  const parentPairs = [];
+  const parentLinks = [];
+  const chunkLog = [];
+  const metaEntries = {};
+  const sharedStrings = [];
 
-  while (cursor + 16 <= bytes.length) {
-    const chunkName = new TextDecoder("latin1").decode(bytes.subarray(cursor, cursor + 4)).replace(/\0+$/, "");
-    const chunkLen = headerView.getUint32(cursor + 8, true);
-    const payloadStart = cursor + 16;
-    const nextChunk = payloadStart + chunkLen;
+  while (pos + 16 <= bytes.length) {
+    const tag = new TextDecoder("latin1").decode(bytes.subarray(pos, pos + 4)).replace(/\0+$/, "");
+    const compLen = view.getUint32(pos + 4, true);
+    const uncompLen = view.getUint32(pos + 8, true);
+    const reserved = view.getUint32(pos + 12, true);
+    const payloadStart = pos + 16;
 
-    if (nextChunk > bytes.length) {
+    const totalBlockLen = compLen === 0 ? (12 + uncompLen) : (12 + compLen);
+    const legacyBlockLen = view.getUint32(pos + 8, true);
+
+    let stepBytes = 0;
+    let extracted = null;
+
+    if (tag === "END") {
+      chunkLog.push({ tag: "END", compression: "NONE", size: uncompLen });
       break;
     }
 
-    if (chunkName === "END") {
-      break;
-    }
-
-    try {
-      const payload = readChunkPayload(bytes, payloadStart, chunkLen);
-      const pObj = { pos: 0 };
-
-      if (chunkName === "INST" && payload.length >= 9) {
-        const pView = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
-        const classId = pView.getInt32(0, true);
-        const className = readBinaryString(payload, pObj);
-        const objectFormat = payload[pObj.pos++];
-        const instCount = new DataView(payload.buffer, payload.byteOffset + pObj.pos, 4).getInt32(0, true);
-        pObj.pos += 4;
-
-        const rawRefs = untransformInt32Array(payload, pObj.pos, instCount);
-        const created = [];
-        let accRef = 0;
-
-        for (let i = 0; i < instCount; i++) {
-          accRef += rawRefs[i];
-          const node = {
-            className: className || "Folder",
-            props: {},
-            propList: [],
-            children: []
+    if (payloadStart + totalBlockLen <= bytes.length && (compLen === 0 || compLen > 0)) {
+      try {
+        const probeView = new DataView(bytes.buffer, bytes.byteOffset + pos, 16);
+        const cLen = probeView.getUint32(4, true);
+        const uLen = probeView.getUint32(8, true);
+        if (cLen === 0) {
+          extracted = {
+            data: bytes.slice(payloadStart, payloadStart + uLen),
+            compression: "RAW"
           };
-          nodesByRef.set(accRef, node);
-          allNodes.push(node);
-          created.push(node);
+          stepBytes = uLen;
+        } else {
+          const slice = bytes.subarray(payloadStart, payloadStart + cLen);
+          if (cLen >= 4 && slice[0] === 0x28 && slice[1] === 0xb5 && slice[2] === 0x2f && slice[3] === 0xfd) {
+            throw new Error("ZSTD compressed RBXM chunk detected. Save as .rbxmx in Studio or decompress ZSTD first.");
+          }
+          extracted = {
+            data: cLen === uLen ? slice.slice(0, uLen) : decompressLz4(slice, uLen),
+            compression: cLen === uLen ? "STORED" : "LZ4"
+          };
+          stepBytes = cLen;
         }
+      } catch (e) {
+        if (e && e.message && e.message.includes("ZSTD")) {
+          throw e;
+        }
+        extracted = null;
+      }
+    }
 
-        classDescriptors.set(classId, {
-          className,
-          instances: created
-        });
-      } else if (chunkName === "PROP" && payload.length >= 5) {
-        const pView = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
-        const classId = pView.getInt32(0, true);
-        pObj.pos = 4;
-        const propName = readBinaryString(payload, pObj);
-        const desc = classDescriptors.get(classId);
+    if (!extracted && payloadStart + legacyBlockLen <= bytes.length) {
+      extracted = extractBinaryChunkPayload(bytes, payloadStart, legacyBlockLen);
+      stepBytes = legacyBlockLen;
+    }
 
-        if (desc && pObj.pos < payload.length) {
-          const propType = payload[pObj.pos++];
-          const count = desc.instances.length;
-          if (!SKIP_PROPS.has(propName)) {
-            const values = decodeBinaryPropertyArray(payload, pObj, propType, count);
-            if (values) {
-              for (let i = 0; i < count; i++) {
-                const entry = values[i];
-                if (entry && entry.luau !== null) {
-                  const propObj = {
-                    name: propName,
-                    kind: entry.kind,
-                    value: entry.value,
-                    luau: entry.luau
-                  };
-                  desc.instances[i].props[propName] = entry.value;
-                  desc.instances[i].propList.push(propObj);
-                }
-              }
+    if (!extracted) {
+      break;
+    }
+
+    const payload = extracted.data;
+    chunkLog.push({ tag, compression: extracted.compression, size: payload.length });
+    const cursor = { pos: 0 };
+
+    if (tag === "META" && payload.length >= 4) {
+      const mView = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+      const entryCount = mView.getUint32(0, true);
+      cursor.pos = 4;
+      for (let i = 0; i < entryCount && cursor.pos < payload.length; i++) {
+        const k = readBinStr(payload, cursor);
+        const v = readBinStr(payload, cursor);
+        metaEntries[k] = v;
+      }
+    } else if (tag === "SSTR" && payload.length >= 8) {
+      const sView = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+      const strCount = sView.getUint32(4, true);
+      cursor.pos = 8;
+      for (let i = 0; i < strCount && cursor.pos < payload.length; i++) {
+        cursor.pos += 16;
+        const s = readBinStr(payload, cursor);
+        sharedStrings.push(s);
+      }
+    } else if (tag === "INST" && payload.length >= 9) {
+      const iView = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+      const classId = iView.getInt32(0, true);
+      cursor.pos = 4;
+      const className = readBinStr(payload, cursor);
+      const objFormat = payload[cursor.pos++];
+      const count = new DataView(payload.buffer, payload.byteOffset + cursor.pos, 4).getInt32(0, true);
+      cursor.pos += 4;
+      const refDeltas = readInterleavedInt32(payload, cursor.pos, count);
+      cursor.pos += count * 4;
+
+      const nodes = [];
+      let accRef = 0;
+      for (let i = 0; i < count; i++) {
+        accRef += refDeltas[i];
+        const node = {
+          ref: "RBX" + String(accRef).padStart(8, "0"),
+          numRef: accRef,
+          className: className || "Folder",
+          props: {},
+          propList: [],
+          children: []
+        };
+        refMap.set(accRef, node);
+        allNodes.push(node);
+        nodes.push(node);
+      }
+      classMap.set(classId, { className, nodes, objFormat });
+    } else if (tag === "PROP" && payload.length >= 5) {
+      const pView = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+      const classId = pView.getInt32(0, true);
+      cursor.pos = 4;
+      const propName = readBinStr(payload, cursor);
+      const clsEntry = classMap.get(classId);
+
+      if (clsEntry && cursor.pos < payload.length) {
+        const propType = payload[cursor.pos++];
+        const count = clsEntry.nodes.length;
+        const decoded = decodeBinaryProperties(payload, cursor, propName, propType, count, sharedStrings);
+        if (decoded) {
+          for (let i = 0; i < count; i++) {
+            const item = decoded[i];
+            if (item) {
+              clsEntry.nodes[i].props[propName] = item.raw;
+              clsEntry.nodes[i].propList.push(item);
             }
           }
         }
-      } else if (chunkName === "PRNT" && payload.length >= 9) {
-        const pView = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
-        const prntVersion = payload[0];
-        const linkCount = pView.getInt32(1, true);
-        pObj.pos = 5;
-        const childRefs = untransformInt32Array(payload, pObj.pos, linkCount);
-        pObj.pos += linkCount * 4;
-        const parentRefs = untransformInt32Array(payload, pObj.pos, linkCount);
-
-        let cAcc = 0;
-        let pAcc = 0;
-        for (let i = 0; i < linkCount; i++) {
-          cAcc += childRefs[i];
-          pAcc += parentRefs[i];
-          parentPairs.push({ childRef: cAcc, parentRef: pAcc });
-        }
       }
-    } catch (_) {
+    } else if (tag === "PRNT" && payload.length >= 9) {
+      const prView = new DataView(payload.buffer, payload.byteOffset, payload.byteLength);
+      const linkCount = prView.getInt32(1, true);
+      cursor.pos = 5;
+      const childDeltas = readInterleavedInt32(payload, cursor.pos, linkCount);
+      cursor.pos += linkCount * 4;
+      const parentDeltas = readInterleavedInt32(payload, cursor.pos, linkCount);
+      let cAcc = 0;
+      let pAcc = 0;
+      for (let i = 0; i < linkCount; i++) {
+        cAcc += childDeltas[i];
+        pAcc += parentDeltas[i];
+        parentLinks.push({ child: cAcc, parent: pAcc });
+      }
     }
 
-    cursor = nextChunk;
+    pos = payloadStart + stepBytes;
   }
 
-  const hasParentSet = new Set();
-  for (const pair of parentPairs) {
-    const childNode = nodesByRef.get(pair.childRef);
-    const parentNode = nodesByRef.get(pair.parentRef);
+  const attached = new Set();
+  for (const link of parentLinks) {
+    const childNode = refMap.get(link.child);
+    const parentNode = refMap.get(link.parent);
     if (childNode && parentNode && childNode !== parentNode) {
       parentNode.children.push(childNode);
-      hasParentSet.add(childNode);
+      attached.add(childNode);
     }
   }
 
-  const roots = allNodes.filter((n) => !hasParentSet.has(n));
+  const roots = allNodes.filter((n) => !attached.has(n));
 
   return {
+    formatLabel: `Binary RBXM v${version} (${classCount} classes, ${instanceCount} declared)`,
     roots,
-    declaredClasses,
-    declaredInstances
+    allNodes,
+    chunks: chunkLog,
+    metaEntries,
+    sharedStrings
   };
 }
 
-function buildPropLine(varName, prop, skipEmpty) {
-  const propName = prop.name;
-  if (propName === "Name" || propName === "Source") {
-    return null;
+function parseXmlPropertyNode(el) {
+  const tag = el.tagName;
+  const low = tag.toLowerCase();
+  const name = el.getAttribute("name");
+  if (!name) return null;
+  const text = (el.textContent ?? "").trim();
+
+  if (low === "string" || low === "protectedstring" || low === "binarystring" || low === "sharedstring" || low === "content") {
+    const rawStr = el.textContent ?? "";
+    const luau = (low === "binarystring" || low === "sharedstring") ? null : escapeLuauStr(rawStr);
+    return { name, xmlType: tag, raw: rawStr, luau };
   }
-  if (skipEmpty && (prop.kind === "string" || prop.kind === "protectedstring" || prop.kind === "content") && prop.value === "") {
-    return null;
+
+  if (low === "bool") {
+    const b = text.toLowerCase() === "true";
+    return { name, xmlType: "bool", raw: b, luau: b ? "true" : "false" };
   }
-  if (!/^[A-Za-z_][A-Za-z0-9_]*$/.test(propName)) {
-    return `${varName}[${escapeLuauString(propName)}] = ${prop.luau}`;
+
+  if (low === "int" || low === "int64") {
+    const n = Math.trunc(parseNum(text, 0));
+    return { name, xmlType: tag, raw: n, luau: String(n) };
   }
-  return `${varName}.${propName} = ${prop.luau}`;
+
+  if (low === "float" || low === "double") {
+    const n = parseNum(text, 0);
+    return { name, xmlType: tag, raw: n, luau: numFmt(n) };
+  }
+
+  if (low === "token") {
+    const n = Math.trunc(parseNum(text, 0));
+    return { name, xmlType: "token", raw: n, luau: formatEnumLuau(name, n) };
+  }
+
+  if (low === "enum") {
+    return { name, xmlType: "Enum", raw: text, luau: formatEnumLuau(name, text) };
+  }
+
+  if (low === "brickcolor") {
+    const n = Math.trunc(parseNum(text, 194));
+    return { name, xmlType: "BrickColor", raw: n, luau: `BrickColor.new(${n})` };
+  }
+
+  if (low === "color3uint8") {
+    const u = (parseNum(text, 0) >>> 0);
+    const r = (u >> 16) & 0xff;
+    const g = (u >> 8) & 0xff;
+    const b = u & 0xff;
+    return { name, xmlType: "Color3uint8", raw: u, luau: `Color3.fromRGB(${r}, ${g}, ${b})` };
+  }
+
+  if (low === "color3") {
+    const rEl = el.querySelector(":scope > R");
+    const gEl = el.querySelector(":scope > G");
+    const bEl = el.querySelector(":scope > B");
+    if (rEl && gEl && bEl) {
+      const r = parseNum(rEl.textContent, 0);
+      const g = parseNum(gEl.textContent, 0);
+      const b = parseNum(bEl.textContent, 0);
+      return { name, xmlType: "Color3", raw: { R: r, G: g, B: b }, luau: `Color3.new(${numFmt(r)}, ${numFmt(g)}, ${numFmt(b)})` };
+    }
+    const parts = text.split(/[,\s]+/).filter(Boolean);
+    const r = parseNum(parts[0], 0);
+    const g = parseNum(parts[1], 0);
+    const b = parseNum(parts[2], 0);
+    return { name, xmlType: "Color3", raw: { R: r, G: g, B: b }, luau: `Color3.new(${numFmt(r)}, ${numFmt(g)}, ${numFmt(b)})` };
+  }
+
+  if (low === "udim") {
+    const s = parseNum(el.querySelector(":scope > S")?.textContent, 0);
+    const o = Math.trunc(parseNum(el.querySelector(":scope > O")?.textContent, 0));
+    return { name, xmlType: "UDim", raw: { S: s, O: o }, luau: `UDim.new(${numFmt(s)}, ${o})` };
+  }
+
+  if (low === "udim2") {
+    const xs = parseNum(el.querySelector(":scope > XS")?.textContent, 0);
+    const xo = Math.trunc(parseNum(el.querySelector(":scope > XO")?.textContent, 0));
+    const ys = parseNum(el.querySelector(":scope > YS")?.textContent, 0);
+    const yo = Math.trunc(parseNum(el.querySelector(":scope > YO")?.textContent, 0));
+    return { name, xmlType: "UDim2", raw: { XS: xs, XO: xo, YS: ys, YO: yo }, luau: `UDim2.new(${numFmt(xs)}, ${xo}, ${numFmt(ys)}, ${yo})` };
+  }
+
+  if (low === "vector2") {
+    const x = parseNum(el.querySelector(":scope > X")?.textContent, 0);
+    const y = parseNum(el.querySelector(":scope > Y")?.textContent, 0);
+    return { name, xmlType: "Vector2", raw: { X: x, Y: y }, luau: `Vector2.new(${numFmt(x)}, ${numFmt(y)})` };
+  }
+
+  if (low === "vector3") {
+    const x = parseNum(el.querySelector(":scope > X")?.textContent, 0);
+    const y = parseNum(el.querySelector(":scope > Y")?.textContent, 0);
+    const z = parseNum(el.querySelector(":scope > Z")?.textContent, 0);
+    return { name, xmlType: "Vector3", raw: { X: x, Y: y, Z: z }, luau: `Vector3.new(${numFmt(x)}, ${numFmt(y)}, ${numFmt(z)})` };
+  }
+
+  if (low === "coordinateframe" || low === "cframe") {
+    const x = parseNum(el.querySelector(":scope > X")?.textContent, 0);
+    const y = parseNum(el.querySelector(":scope > Y")?.textContent, 0);
+    const z = parseNum(el.querySelector(":scope > Z")?.textContent, 0);
+    const m = [
+      parseNum(el.querySelector(":scope > R00")?.textContent, 1),
+      parseNum(el.querySelector(":scope > R01")?.textContent, 0),
+      parseNum(el.querySelector(":scope > R02")?.textContent, 0),
+      parseNum(el.querySelector(":scope > R10")?.textContent, 0),
+      parseNum(el.querySelector(":scope > R11")?.textContent, 1),
+      parseNum(el.querySelector(":scope > R12")?.textContent, 0),
+      parseNum(el.querySelector(":scope > R20")?.textContent, 0),
+      parseNum(el.querySelector(":scope > R21")?.textContent, 0),
+      parseNum(el.querySelector(":scope > R22")?.textContent, 1)
+    ];
+    return {
+      name,
+      xmlType: "CoordinateFrame",
+      raw: { X: x, Y: y, Z: z, M: m },
+      luau: `CFrame.new(${numFmt(x)}, ${numFmt(y)}, ${numFmt(z)}, ${m.map(numFmt).join(", ")})`
+    };
+  }
+
+  if (low === "rect2d" || low === "rect") {
+    const minEl = el.querySelector(":scope > min");
+    const maxEl = el.querySelector(":scope > max");
+    const x0 = parseNum(minEl?.querySelector(":scope > X")?.textContent, 0);
+    const y0 = parseNum(minEl?.querySelector(":scope > Y")?.textContent, 0);
+    const x1 = parseNum(maxEl?.querySelector(":scope > X")?.textContent, 0);
+    const y1 = parseNum(maxEl?.querySelector(":scope > Y")?.textContent, 0);
+    return {
+      name,
+      xmlType: "Rect2D",
+      raw: { x0, y0, x1, y1 },
+      luau: `Rect.new(${numFmt(x0)}, ${numFmt(y0)}, ${numFmt(x1)}, ${numFmt(y1)})`
+    };
+  }
+
+  if (low === "numberrange") {
+    const parts = text.split(/\s+/).filter(Boolean);
+    const minV = parseNum(parts[0], 0);
+    const maxV = parseNum(parts[1], minV);
+    return {
+      name,
+      xmlType: "NumberRange",
+      raw: { min: minV, max: maxV },
+      luau: `NumberRange.new(${numFmt(minV)}, ${numFmt(maxV)})`
+    };
+  }
+
+  if (low === "numbersequence") {
+    const nums = text.split(/\s+/).filter(Boolean).map(Number);
+    const kps = [];
+    for (let i = 0; i + 2 < nums.length; i += 3) {
+      kps.push({ t: nums[i], v: nums[i + 1], e: nums[i + 2] });
+    }
+    const code = kps.map((p) => `NumberSequenceKeypoint.new(${numFmt(p.t)}, ${numFmt(p.v)}, ${numFmt(p.e)})`).join(", ");
+    return {
+      name,
+      xmlType: "NumberSequence",
+      raw: kps,
+      luau: kps.length > 0 ? `NumberSequence.new({${code}})` : "NumberSequence.new(0)"
+    };
+  }
+
+  if (low === "colorsequence") {
+    const nums = text.split(/\s+/).filter(Boolean).map(Number);
+    const kps = [];
+    for (let i = 0; i + 4 < nums.length; i += 5) {
+      kps.push({ t: nums[i], r: nums[i + 1], g: nums[i + 2], b: nums[i + 3] });
+    }
+    const code = kps.map((p) => `ColorSequenceKeypoint.new(${numFmt(p.t)}, Color3.new(${numFmt(p.r)}, ${numFmt(p.g)}, ${numFmt(p.b)}))`).join(", ");
+    return {
+      name,
+      xmlType: "ColorSequence",
+      raw: kps,
+      luau: kps.length > 0 ? `ColorSequence.new({${code}})` : "ColorSequence.new(Color3.new(1, 1, 1))"
+    };
+  }
+
+  if (low === "physicalproperties") {
+    const customEl = el.querySelector(":scope > CustomPhysics");
+    const isCustom = customEl && customEl.textContent.trim().toLowerCase() === "true";
+    if (!isCustom) {
+      return { name, xmlType: "PhysicalProperties", raw: { custom: false }, luau: null };
+    }
+    const d = parseNum(el.querySelector(":scope > Density")?.textContent, 0.7);
+    const f = parseNum(el.querySelector(":scope > Friction")?.textContent, 0.3);
+    const e = parseNum(el.querySelector(":scope > Elasticity")?.textContent, 0.5);
+    const fw = parseNum(el.querySelector(":scope > FrictionWeight")?.textContent, 1);
+    const ew = parseNum(el.querySelector(":scope > ElasticityWeight")?.textContent, 1);
+    return {
+      name,
+      xmlType: "PhysicalProperties",
+      raw: { custom: true, d, f, e, fw, ew },
+      luau: `PhysicalProperties.new(${numFmt(d)}, ${numFmt(f)}, ${numFmt(e)}, ${numFmt(fw)}, ${numFmt(ew)})`
+    };
+  }
+
+  if (low === "font") {
+    const fam = el.querySelector(":scope > Family")?.textContent?.trim() || "rbxasset://fonts/families/SourceSansPro.json";
+    const weight = Math.trunc(parseNum(el.querySelector(":scope > Weight")?.textContent, 400));
+    const style = el.querySelector(":scope > Style")?.textContent?.trim() || "Normal";
+    return {
+      name,
+      xmlType: "Font",
+      raw: { family: fam, weight, style },
+      luau: `Font.new(${escapeLuauStr(fam)}, Enum.FontWeight.Regular, Enum.FontStyle.${style === "Italic" ? "Italic" : "Normal"})`
+    };
+  }
+
+  if (low === "ref") {
+    return { name, xmlType: "Ref", raw: text, luau: null };
+  }
+
+  if (text.length > 0) {
+    return { name, xmlType: tag, raw: text, luau: escapeLuauStr(text) };
+  }
+
+  return null;
 }
 
-function generateLuauScript(roots, mode, options, baseName) {
-  const includeScripts = options.includeScripts;
-  const skipEmpty = options.skipEmpty;
-  const wrapFunc = options.wrapFunc;
+function parseXmlRbxmx(xmlText) {
+  const parser = new DOMParser();
+  const doc = parser.parseFromString(xmlText, "application/xml");
+  if (doc.querySelector("parsererror")) {
+    throw new Error("Invalid XML structure in RBXMX file.");
+  }
+  const rootEl = doc.querySelector("roblox");
+  if (!rootEl) {
+    throw new Error("Missing <roblox> root element.");
+  }
 
+  const allNodes = [];
+  const metaEntries = {};
+  let autoRef = 1;
+
+  for (const mEl of Array.from(rootEl.children).filter((c) => c.tagName.toLowerCase() === "meta")) {
+    const k = mEl.getAttribute("name") || "Meta";
+    metaEntries[k] = mEl.textContent || "";
+  }
+
+  function walkItem(el) {
+    const className = el.getAttribute("class") || "Folder";
+    const referent = el.getAttribute("referent") || ("RBX" + String(autoRef++).padStart(8, "0"));
+    const props = {};
+    const propList = [];
+
+    const propsEl = Array.from(el.children).find((c) => c.tagName.toLowerCase() === "properties");
+    if (propsEl) {
+      for (const pEl of Array.from(propsEl.children)) {
+        const parsed = parseXmlPropertyNode(pEl);
+        if (parsed) {
+          props[parsed.name] = parsed.raw;
+          propList.push(parsed);
+        }
+      }
+    }
+
+    const node = {
+      ref: referent,
+      numRef: autoRef++,
+      className,
+      props,
+      propList,
+      children: []
+    };
+    allNodes.push(node);
+
+    for (const childEl of Array.from(el.children).filter((c) => c.tagName.toLowerCase() === "item")) {
+      node.children.push(walkItem(childEl));
+    }
+
+    return node;
+  }
+
+  const roots = Array.from(rootEl.children)
+    .filter((c) => c.tagName.toLowerCase() === "item")
+    .map(walkItem);
+
+  return {
+    formatLabel: `XML RBXMX (v${rootEl.getAttribute("version") || "4"})`,
+    roots,
+    allNodes,
+    chunks: [{ tag: "XML", compression: "TEXT", size: xmlText.length }],
+    metaEntries,
+    sharedStrings: []
+  };
+}
+
+function isGuiInstance(className) {
+  return GUI_ROOT_CLASSES.has(className) ||
+    className.startsWith("Gui") ||
+    className.startsWith("Text") ||
+    className.startsWith("Image") ||
+    className === "Frame" ||
+    className === "ScrollingFrame" ||
+    className === "CanvasGroup" ||
+    className === "ViewportFrame";
+}
+
+function generateLuauOutput(roots, mode) {
   const lines = [];
-  const funcName = "Create" + sanitizeIdentifier(baseName, "Model");
+  const embeddedScripts = [];
+  const moduleRegistry = [];
+  const varByNode = new Map();
+  let counter = 0;
 
   lines.push('local Players = game:GetService("Players")');
-  if (mode === "executor") {
+  lines.push('local Workspace = game:GetService("Workspace")');
+  if (mode === "executor_local") {
     lines.push('local CoreGui = game:GetService("CoreGui")');
+  } else if (mode === "studio_local") {
+    lines.push('local StarterGui = game:GetService("StarterGui")');
+  } else if (mode === "studio_script") {
+    lines.push('local StarterGui = game:GetService("StarterGui")');
+    lines.push('local ServerStorage = game:GetService("ServerStorage")');
   }
   lines.push("");
 
-  lines.push("local function getTargetParent()");
-  if (mode === "executor") {
-    lines.push("    local okCore, core = pcall(function()");
-    lines.push("        return CoreGui");
-    lines.push("    end)");
-    lines.push("    if okCore and core then");
-    lines.push("        return core");
+  lines.push("local function resolveRootParent(isGui)");
+  if (mode === "executor_local") {
+    lines.push("    if isGui then");
+    lines.push('        if typeof(gethui) == "function" then');
+    lines.push("            local ok, hui = pcall(gethui)");
+    lines.push("            if ok and hui then");
+    lines.push("                return hui");
+    lines.push("            end");
+    lines.push("        end");
+    lines.push("        local okCore, core = pcall(function()");
+    lines.push("            return CoreGui");
+    lines.push("        end)");
+    lines.push("        if okCore and core then");
+    lines.push("            return core");
+    lines.push("        end");
+    lines.push("        local lp = Players.LocalPlayer");
+    lines.push("        if lp then");
+    lines.push('            return lp:WaitForChild("PlayerGui")');
+    lines.push("        end");
     lines.push("    end");
+    lines.push("    return Workspace");
+  } else if (mode === "studio_local") {
+    lines.push("    if isGui then");
+    lines.push("        local lp = Players.LocalPlayer");
+    lines.push("        if lp then");
+    lines.push('            return lp:WaitForChild("PlayerGui")');
+    lines.push("        end");
+    lines.push("        return StarterGui");
+    lines.push("    end");
+    lines.push("    return Workspace");
+  } else {
+    lines.push("    if isGui then");
+    lines.push("        return StarterGui");
+    lines.push("    end");
+    lines.push("    return Workspace");
   }
-  lines.push("    local player = Players.LocalPlayer");
-  lines.push("    if player then");
-  lines.push('        return player:WaitForChild("PlayerGui")');
-  lines.push("    end");
-  lines.push("    return workspace");
   lines.push("end");
   lines.push("");
 
-  const bodyLines = [];
-  const runnableSources = [];
-  let idxCounter = 0;
-
-  function emitNode(node, parentExpr, level) {
-    idxCounter += 1;
-    const pad = "    ".repeat(level);
+  function emitInstance(node, parentExpr) {
+    counter += 1;
     const rawName = typeof node.props.Name === "string" && node.props.Name.length > 0
       ? node.props.Name
       : node.className;
-    const varName = `${sanitizeIdentifier(rawName, node.className)}_${idxCounter}`;
+    const varName = `${safeIdent(rawName, node.className)}_${counter}`;
+    varByNode.set(node, varName);
+
     const cls = node.className;
+    const isScriptClass = cls === "LocalScript" || cls === "Script" || cls === "ModuleScript";
 
-    bodyLines.push(`${pad}local ${varName} = Instance.new(${escapeLuauString(cls)})`);
-    bodyLines.push(`${pad}${varName}.Name = ${escapeLuauString(rawName)}`);
+    lines.push(`local ${varName} = Instance.new(${escapeLuauStr(cls)})`);
+    lines.push(`${varName}.Name = ${escapeLuauStr(rawName)}`);
 
-    for (const prop of node.propList) {
-      const assignment = buildPropLine(varName, prop, skipEmpty);
-      if (assignment) {
-        bodyLines.push(`${pad}${assignment}`);
+    for (const p of node.propList) {
+      if (p.name === "Name" || p.name === "Source" || NON_SCRIPTABLE_PROPS.has(p.name)) {
+        continue;
+      }
+      if (!p.luau) {
+        continue;
+      }
+      if ((p.xmlType === "string" || p.xmlType === "Content") && p.raw === "") {
+        continue;
+      }
+      if (/^[A-Za-z_][A-Za-z0-9_]*$/.test(p.name)) {
+        lines.push(`${varName}.${p.name} = ${p.luau}`);
+      } else {
+        lines.push(`${varName}[${escapeLuauStr(p.name)}] = ${p.luau}`);
       }
     }
 
-    if (includeScripts && (cls === "LocalScript" || cls === "Script")) {
-      const srcProp = node.propList.find((p) => p.name === "Source");
-      if (srcProp && typeof srcProp.value === "string" && srcProp.value.trim().length > 0) {
-        runnableSources.push(srcProp.value);
+    if (isScriptClass) {
+      const srcVal = typeof node.props.Source === "string" ? node.props.Source : "";
+      if (mode === "executor_local") {
+        if (cls === "ModuleScript") {
+          moduleRegistry.push({ varName, source: srcVal });
+        } else if (srcVal.trim().length > 0) {
+          embeddedScripts.push({ varName, className: cls, source: srcVal });
+        }
+      } else if (srcVal.length > 0) {
+        lines.push(`pcall(function() ${varName}.Source = ${toLuauLongBlock(srcVal)} end)`);
       }
     }
 
-    for (const child of node.children || []) {
-      emitNode(child, varName, level);
+    for (const child of node.children) {
+      emitInstance(child, varName);
     }
 
-    bodyLines.push(`${pad}${varName}.Parent = ${parentExpr}`);
+    lines.push(`${varName}.Parent = ${parentExpr}`);
+    lines.push("");
   }
 
-  if (wrapFunc) {
-    lines.push(`local function ${funcName}(parentInstance)`);
-    lines.push("    local target = parentInstance or getTargetParent()");
-    for (const rootNode of roots) {
-      emitNode(rootNode, "target", 1);
+  for (const rootNode of roots) {
+    const guiFlag = isGuiInstance(rootNode.className) ? "true" : "false";
+    emitInstance(rootNode, `resolveRootParent(${guiFlag})`);
+  }
+
+  if (mode === "executor_local" && (moduleRegistry.length > 0 || embeddedScripts.length > 0)) {
+    lines.push("local _modules = {}");
+    lines.push("local _moduleCache = {}");
+    for (const mod of moduleRegistry) {
+      lines.push(`_modules[${mod.varName}] = function(script, require)`);
+      lines.push(mod.source.trim().length > 0 ? mod.source : "    return nil");
+      lines.push("end");
     }
-    lines.push("    return target");
+    lines.push("local function _customRequire(target)");
+    lines.push("    if _modules[target] then");
+    lines.push("        if _moduleCache[target] == nil then");
+    lines.push("            _moduleCache[target] = _modules[target](target, _customRequire)");
+    lines.push("        end");
+    lines.push("        return _moduleCache[target]");
+    lines.push("    end");
+    lines.push("    return require(target)");
     lines.push("end");
     lines.push("");
-    lines.push(`local rootTarget = ${funcName}(getTargetParent())`);
-  } else {
-    lines.push("local rootTarget = getTargetParent()");
-    for (const rootNode of roots) {
-      emitNode(rootNode, "rootTarget", 0);
+
+    for (const scr of embeddedScripts) {
+      lines.push(`task.spawn(function()`);
+      lines.push(`    local script = ${scr.varName}`);
+      lines.push(`    local require = _customRequire`);
+      lines.push(scr.source);
+      lines.push(`end)`);
+      lines.push("");
     }
   }
 
-  if (includeScripts && runnableSources.length > 0) {
-    lines.push("");
-    for (const codeStr of runnableSources) {
-      lines.push("task.spawn(function()");
-      lines.push("    local chunk = loadstring(" + toLuauLongString(codeStr) + ")");
-      lines.push('    if type(chunk) == "function" then');
-      lines.push("        pcall(chunk)");
-      lines.push("    end");
-      lines.push("end)");
-    }
-  }
-
-  return lines.join("\n");
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim() + "\n";
 }
 
-function rebuildAndRender() {
-  if (!state.hasData) return;
+function serializePropertyXml(prop) {
+  const nameAttr = `name="${xmlEscape(prop.name)}"`;
+  const t = prop.xmlType;
+  const r = prop.raw;
 
-  const outFile = `${state.baseName}.luau`;
-  metaOutFile.textContent = outFile;
-  outNameBadge.textContent = outFile;
-
-  const scriptText = generateLuauScript(
-    state.roots,
-    state.targetMode,
-    {
-      includeScripts: optIncludeScripts.checked,
-      skipEmpty: optSkipEmpty.checked,
-      wrapFunc: optWrapFunc.checked
-    },
-    state.baseName
-  );
-
-  luauOutput.value = scriptText;
-  const totalInstances = countNodes(state.roots);
-  metaCount.textContent = String(totalInstances);
-  renderTree(state.roots);
-
-  if (totalInstances > 0) {
-    setStatus("ok", `Extracted ${totalInstances} instances (${state.format}). Ready for ${state.targetMode === "executor" ? "Executor" : "Studio LocalScript"}.`);
-  } else {
-    setStatus("warn", "File parsed with 0 decoded instances. Output scaffold generated.");
+  if (t === "ProtectedString") {
+    return `<ProtectedString ${nameAttr}>${xmlEscape(r)}</ProtectedString>`;
   }
+  if (t === "BinaryString") {
+    return `<BinaryString ${nameAttr}>${xmlEscape(r)}</BinaryString>`;
+  }
+  if (t === "SharedString") {
+    return `<SharedString ${nameAttr}>${xmlEscape(r)}</SharedString>`;
+  }
+  if (t === "Content") {
+    return r ? `<Content ${nameAttr}><url>${xmlEscape(r)}</url></Content>` : `<Content ${nameAttr}><null></null></Content>`;
+  }
+  if (t === "string") {
+    return `<string ${nameAttr}>${xmlEscape(r)}</string>`;
+  }
+  if (t === "bool") {
+    return `<bool ${nameAttr}>${r ? "true" : "false"}</bool>`;
+  }
+  if (t === "int") {
+    return `<int ${nameAttr}>${Math.trunc(Number(r) || 0)}</int>`;
+  }
+  if (t === "int64") {
+    return `<int64 ${nameAttr}>${String(r ?? 0)}</int64>`;
+  }
+  if (t === "float") {
+    return `<float ${nameAttr}>${numFmt(Number(r) || 0)}</float>`;
+  }
+  if (t === "double") {
+    return `<double ${nameAttr}>${numFmt(Number(r) || 0)}</double>`;
+  }
+  if (t === "token") {
+    return `<token ${nameAttr}>${Math.trunc(Number(r) || 0)}</token>`;
+  }
+  if (t === "Enum") {
+    return `<Enum ${nameAttr}>${xmlEscape(r)}</Enum>`;
+  }
+  if (t === "BrickColor") {
+    return `<BrickColor ${nameAttr}>${Math.trunc(Number(r) || 194)}</BrickColor>`;
+  }
+  if (t === "Color3uint8") {
+    return `<Color3uint8 ${nameAttr}>${(Number(r) >>> 0)}</Color3uint8>`;
+  }
+  if (t === "Color3" && r && typeof r === "object") {
+    return `<Color3 ${nameAttr}><R>${numFmt(r.R)}</R><G>${numFmt(r.G)}</G><B>${numFmt(r.B)}</B></Color3>`;
+  }
+  if (t === "UDim" && r && typeof r === "object") {
+    return `<UDim ${nameAttr}><S>${numFmt(r.S)}</S><O>${Math.trunc(r.O || 0)}</O></UDim>`;
+  }
+  if (t === "UDim2" && r && typeof r === "object") {
+    return `<UDim2 ${nameAttr}><XS>${numFmt(r.XS)}</XS><XO>${Math.trunc(r.XO || 0)}</XO><YS>${numFmt(r.YS)}</YS><YO>${Math.trunc(r.YO || 0)}</YO></UDim2>`;
+  }
+  if (t === "Vector2" && r && typeof r === "object") {
+    return `<Vector2 ${nameAttr}><X>${numFmt(r.X)}</X><Y>${numFmt(r.Y)}</Y></Vector2>`;
+  }
+  if (t === "Vector3" && r && typeof r === "object") {
+    return `<Vector3 ${nameAttr}><X>${numFmt(r.X)}</X><Y>${numFmt(r.Y)}</Y><Z>${numFmt(r.Z)}</Z></Vector3>`;
+  }
+  if (t === "Vector3int16" && r && typeof r === "object") {
+    return `<Vector3int16 ${nameAttr}><X>${Math.trunc(r.X || 0)}</X><Y>${Math.trunc(r.Y || 0)}</Y><Z>${Math.trunc(r.Z || 0)}</Z></Vector3int16>`;
+  }
+  if (t === "CoordinateFrame" && r && typeof r === "object") {
+    const m = r.M || [1, 0, 0, 0, 1, 0, 0, 0, 1];
+    return `<CoordinateFrame ${nameAttr}><X>${numFmt(r.X)}</X><Y>${numFmt(r.Y)}</Y><Z>${numFmt(r.Z)}</Z><R00>${numFmt(m[0])}</R00><R01>${numFmt(m[1])}</R01><R02>${numFmt(m[2])}</R02><R10>${numFmt(m[3])}</R10><R11>${numFmt(m[4])}</R11><R12>${numFmt(m[5])}</R12><R20>${numFmt(m[6])}</R20><R21>${numFmt(m[7])}</R21><R22>${numFmt(m[8])}</R22></CoordinateFrame>`;
+  }
+  if (t === "Rect2D" && r && typeof r === "object") {
+    return `<Rect2D ${nameAttr}><min><X>${numFmt(r.x0)}</X><Y>${numFmt(r.y0)}</Y></min><max><X>${numFmt(r.x1)}</X><Y>${numFmt(r.y1)}</Y></max></Rect2D>`;
+  }
+  if (t === "NumberRange" && r && typeof r === "object") {
+    return `<NumberRange ${nameAttr}>${numFmt(r.min)} ${numFmt(r.max)} </NumberRange>`;
+  }
+  if (t === "NumberSequence" && Array.isArray(r)) {
+    const body = r.map((k) => `${numFmt(k.t)} ${numFmt(k.v)} ${numFmt(k.e)} `).join("");
+    return `<NumberSequence ${nameAttr}>${body}</NumberSequence>`;
+  }
+  if (t === "ColorSequence" && Array.isArray(r)) {
+    const body = r.map((k) => `${numFmt(k.t)} ${numFmt(k.r)} ${numFmt(k.g)} ${numFmt(k.b)} 0 `).join("");
+    return `<ColorSequence ${nameAttr}>${body}</ColorSequence>`;
+  }
+  if (t === "PhysicalProperties" && r && typeof r === "object") {
+    if (!r.custom) {
+      return `<PhysicalProperties ${nameAttr}><CustomPhysics>false</CustomPhysics></PhysicalProperties>`;
+    }
+    return `<PhysicalProperties ${nameAttr}><CustomPhysics>true</CustomPhysics><Density>${numFmt(r.d)}</Density><Friction>${numFmt(r.f)}</Friction><Elasticity>${numFmt(r.e)}</Elasticity><FrictionWeight>${numFmt(r.fw)}</FrictionWeight><ElasticityWeight>${numFmt(r.ew)}</ElasticityWeight></PhysicalProperties>`;
+  }
+  if (t === "Font" && r && typeof r === "object") {
+    return `<Font ${nameAttr}><Family><url>${xmlEscape(r.family)}</url></Family><Weight>${r.weight || 400}</Weight><Style>${xmlEscape(r.style || "Normal")}</Style></Font>`;
+  }
+  if (t === "Ref") {
+    const refVal = typeof r === "number" ? ("RBX" + String(r).padStart(8, "0")) : (r || "null");
+    return `<Ref ${nameAttr}>${xmlEscape(refVal)}</Ref>`;
+  }
+  return null;
+}
+
+function generateUnpackedRbxmx(roots, metaEntries) {
+  const out = [];
+  out.push('<roblox xmlns:xmime="http://www.w3.org/2005/05/xmlmime" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.roblox.com/roblox.xsd" version="4">');
+  out.push("\t<External>null</External>");
+  out.push("\t<External>nil</External>");
+
+  for (const [k, v] of Object.entries(metaEntries || {})) {
+    out.push(`\t<Meta name="${xmlEscape(k)}">${xmlEscape(v)}</Meta>`);
+  }
+
+  let seq = 1;
+  function writeItem(node, depth) {
+    const indent = "\t".repeat(depth);
+    const refAttr = node.ref || ("RBX" + String(seq++).padStart(8, "0"));
+    out.push(`${indent}<Item class="${xmlEscape(node.className)}" referent="${xmlEscape(refAttr)}">`);
+    out.push(`${indent}\t<Properties>`);
+
+    const hasName = node.propList.some((p) => p.name === "Name");
+    if (!hasName) {
+      out.push(`${indent}\t\t<string name="Name">${xmlEscape(node.className)}</string>`);
+    }
+
+    for (const p of node.propList) {
+      if (p.name === "Archivable") {
+        out.push(`${indent}\t\t<bool name="Archivable">true</bool>`);
+        continue;
+      }
+      const line = serializePropertyXml(p);
+      if (line) {
+        out.push(`${indent}\t\t${line}`);
+      }
+    }
+
+    out.push(`${indent}\t</Properties>`);
+    for (const child of node.children) {
+      writeItem(child, depth + 1);
+    }
+    out.push(`${indent}</Item>`);
+  }
+
+  for (const rNode of roots) {
+    writeItem(rNode, 1);
+  }
+
+  out.push("</roblox>");
+  return out.join("\n");
+}
+
+function renderAnalyzer() {
+  if (!appState.hasFile) {
+    analyzerBox.textContent = "No file analyzed.";
+    return;
+  }
+
+  const tab = appState.activeTab;
+  analyzerBox.innerHTML = "";
+
+  if (tab === "tree") {
+    if (appState.roots.length === 0) {
+      analyzerBox.textContent = "No root instances decoded.";
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    function walk(nodes, depth) {
+      for (const n of nodes) {
+        const row = document.createElement("div");
+        row.className = "tree-row";
+        const pad = document.createElement("span");
+        pad.textContent = "  ".repeat(depth) + (depth > 0 ? "|- " : "");
+        const cls = document.createElement("span");
+        cls.className = "tree-cls";
+        cls.textContent = n.className;
+        const nm = document.createElement("span");
+        nm.className = "tree-nm";
+        nm.textContent = " : " + (n.props.Name || n.className);
+        const mt = document.createElement("span");
+        mt.className = "tree-meta";
+        mt.textContent = ` [${n.propList.length} props]`;
+        row.appendChild(pad);
+        row.appendChild(cls);
+        row.appendChild(nm);
+        row.appendChild(mt);
+        frag.appendChild(row);
+        if (n.children.length > 0) {
+          walk(n.children, depth + 1);
+        }
+      }
+    }
+    walk(appState.roots, 0);
+    analyzerBox.appendChild(frag);
+    return;
+  }
+
+  if (tab === "classes") {
+    const counts = new Map();
+    for (const n of appState.allNodes) {
+      counts.set(n.className, (counts.get(n.className) || 0) + 1);
+    }
+    const sorted = Array.from(counts.entries()).sort((a, b) => b[1] - a[1]);
+    if (sorted.length === 0) {
+      analyzerBox.textContent = "No classes found.";
+      return;
+    }
+    for (const [clsName, count] of sorted) {
+      const line = document.createElement("div");
+      line.className = "summary-line";
+      const left = document.createElement("span");
+      left.className = "tree-cls";
+      left.textContent = clsName;
+      const right = document.createElement("span");
+      right.textContent = String(count);
+      line.appendChild(left);
+      line.appendChild(right);
+      analyzerBox.appendChild(line);
+    }
+    return;
+  }
+
+  if (tab === "scripts") {
+    const scripts = appState.allNodes.filter(
+      (n) => n.className === "LocalScript" || n.className === "Script" || n.className === "ModuleScript"
+    );
+    if (scripts.length === 0) {
+      analyzerBox.textContent = "No LocalScript, Script, or ModuleScript instances found.";
+      return;
+    }
+    for (const s of scripts) {
+      const src = typeof s.props.Source === "string" ? s.props.Source : "";
+      const lineCount = src.length > 0 ? src.split(/\r?\n/).length : 0;
+      const line = document.createElement("div");
+      line.className = "summary-line";
+      const left = document.createElement("span");
+      left.textContent = `${s.className}: ${s.props.Name || s.className}`;
+      const right = document.createElement("span");
+      right.textContent = `${lineCount} lines (${src.length} chars)`;
+      line.appendChild(left);
+      line.appendChild(right);
+      analyzerBox.appendChild(line);
+    }
+    return;
+  }
+
+  if (tab === "meta") {
+    for (const c of appState.chunks) {
+      const line = document.createElement("div");
+      line.className = "summary-line";
+      const left = document.createElement("span");
+      left.textContent = `CHUNK ${c.tag} (${c.compression})`;
+      const right = document.createElement("span");
+      right.textContent = `${c.size} bytes`;
+      line.appendChild(left);
+      line.appendChild(right);
+      analyzerBox.appendChild(line);
+    }
+    for (const [k, v] of Object.entries(appState.metaEntries)) {
+      const line = document.createElement("div");
+      line.className = "summary-line";
+      const left = document.createElement("span");
+      left.textContent = `META ${k}`;
+      const right = document.createElement("span");
+      right.textContent = String(v);
+      line.appendChild(left);
+      line.appendChild(right);
+      analyzerBox.appendChild(line);
+    }
+    if (analyzerBox.children.length === 0) {
+      analyzerBox.textContent = "No chunk or metadata records.";
+    }
+  }
+}
+
+function regenerateOutput() {
+  if (!appState.hasFile) return;
+
+  const outName = `${appState.baseName}.luau`;
+  outTag.textContent = outName;
+
+  const luauText = generateLuauOutput(appState.roots, appState.mode);
+  codeOutput.value = luauText;
+
+  const totalProps = appState.allNodes.reduce((acc, n) => acc + n.propList.length, 0);
+  const scriptCount = appState.allNodes.filter(
+    (n) => n.className === "LocalScript" || n.className === "Script" || n.className === "ModuleScript"
+  ).length;
+
+  statFile.textContent = appState.fileName;
+  statFormat.textContent = appState.formatLabel;
+  statInstances.textContent = String(appState.allNodes.length);
+  statPropsScripts.textContent = `${totalProps} / ${scriptCount}`;
+  chunkTag.textContent = `${appState.chunks.length} CHUNKS`;
+
+  renderAnalyzer();
 
   copyBtn.disabled = false;
-  downloadBtn.disabled = false;
-  rebuildBtn.disabled = false;
+  downloadLuauBtn.disabled = false;
+  downloadRbxmxBtn.disabled = false;
+  clearBtn.disabled = false;
+
+  const modeTitle = appState.mode === "executor_local"
+    ? "Executor (LocalScript)"
+    : appState.mode === "studio_local"
+      ? "Studio (LocalScript)"
+      : "Studio (Script)";
+
+  if (appState.allNodes.length > 0) {
+    setStatus("ok", `Decoded ${appState.allNodes.length} instances and ${totalProps} properties for ${modeTitle}.`);
+  } else {
+    setStatus("warn", "File decoded with 0 instances.");
+  }
 }
 
-async function handleFile(file) {
+async function processUploadedFile(file) {
   if (!file) return;
-  copyState.className = "copy-state";
-  copyState.textContent = "";
-  state.fileName = file.name;
-  state.baseName = stripFileExtension(file.name);
-  metaFile.textContent = file.name;
+  copyFeedback.className = "copy-feedback";
+  copyFeedback.textContent = "";
+  appState.fileName = file.name;
+  appState.baseName = baseNameFromFile(file.name);
 
   try {
     const buffer = await file.arrayBuffer();
     const bytes = new Uint8Array(buffer);
-    const sig = new TextDecoder("latin1").decode(bytes.slice(0, 16));
+    const header = new TextDecoder("latin1").decode(bytes.subarray(0, 16));
 
-    if (sig.startsWith("<roblox!")) {
-      const parsedBin = parseBinaryRbxm(bytes);
-      state.format = "BINARY";
-      state.roots = parsedBin.roots;
-      state.hasData = true;
-      formatBadge.textContent = "BINARY";
-      metaFormat.textContent = "Binary (<roblox!)";
-      clearBtn.disabled = false;
-      rebuildAndRender();
-      return;
+    let parsed;
+    if (header.startsWith("<roblox!")) {
+      parsed = parseBinaryRbxm(bytes);
+      fmtTag.textContent = "BINARY RBXM";
+    } else {
+      const text = new TextDecoder("utf-8", { fatal: false }).decode(bytes);
+      if (text.trimStart().startsWith("<roblox") || text.includes("<roblox")) {
+        parsed = parseXmlRbxmx(text);
+        fmtTag.textContent = "XML RBXMX";
+      } else {
+        throw new Error("Unrecognized file format. Provide a valid .rbxm or .rbxmx file.");
+      }
     }
 
-    const text = new TextDecoder("utf-8", { fatal: false }).decode(bytes);
-    if (text.trimStart().startsWith("<roblox") || text.includes("<roblox")) {
-      const parsedXml = parseRbxmxXml(text);
-      state.format = "XML";
-      state.roots = parsedXml;
-      state.hasData = true;
-      formatBadge.textContent = "XML";
-      metaFormat.textContent = "XML (<roblox)";
-      clearBtn.disabled = false;
-      rebuildAndRender();
-      return;
-    }
+    appState.formatLabel = parsed.formatLabel;
+    appState.roots = parsed.roots;
+    appState.allNodes = parsed.allNodes;
+    appState.chunks = parsed.chunks;
+    appState.metaEntries = parsed.metaEntries;
+    appState.sharedStrings = parsed.sharedStrings;
+    appState.hasFile = true;
 
-    throw new Error("Unsupported file header. Select a valid .rbxm or .rbxmx file.");
+    regenerateOutput();
   } catch (err) {
-    state.hasData = false;
-    state.roots = [];
-    formatBadge.textContent = "ERROR";
-    metaFormat.textContent = "Invalid";
-    metaCount.textContent = "0";
-    treeView.textContent = "Failed to parse file.";
-    luauOutput.value = "";
+    appState.hasFile = false;
+    appState.roots = [];
+    appState.allNodes = [];
+    appState.chunks = [];
+    appState.metaEntries = {};
+    fmtTag.textContent = "ERROR";
+    statFile.textContent = file.name;
+    statFormat.textContent = "Failed";
+    statInstances.textContent = "0";
+    statPropsScripts.textContent = "0 / 0";
+    chunkTag.textContent = "0 CHUNKS";
+    analyzerBox.textContent = "Analysis aborted due to parse error.";
+    codeOutput.value = "";
     copyBtn.disabled = true;
-    downloadBtn.disabled = true;
-    rebuildBtn.disabled = true;
+    downloadLuauBtn.disabled = true;
+    downloadRbxmxBtn.disabled = true;
     clearBtn.disabled = false;
-    setStatus("err", err && err.message ? err.message : "File parsing failed.");
+    setStatus("err", err && err.message ? err.message : "Failed to decode model file.");
   }
 }
 
-function resetAll() {
-  state.fileName = "";
-  state.baseName = "output";
-  state.format = "NONE";
-  state.roots = [];
-  state.hasData = false;
+function clearWorkspace() {
+  appState.fileName = "";
+  appState.baseName = "output";
+  appState.formatLabel = "";
+  appState.roots = [];
+  appState.allNodes = [];
+  appState.chunks = [];
+  appState.metaEntries = {};
+  appState.sharedStrings = [];
+  appState.hasFile = false;
+
   fileInput.value = "";
-  formatBadge.textContent = "NONE";
-  outNameBadge.textContent = "output.luau";
-  metaFile.textContent = "-";
-  metaOutFile.textContent = "output.luau";
-  metaFormat.textContent = "-";
-  metaCount.textContent = "0";
-  treeView.textContent = "No items loaded.";
-  luauOutput.value = "";
-  copyState.className = "copy-state";
-  copyState.textContent = "";
+  fmtTag.textContent = "IDLE";
+  chunkTag.textContent = "0 CHUNKS";
+  outTag.textContent = "output.luau";
+  statFile.textContent = "-";
+  statFormat.textContent = "-";
+  statInstances.textContent = "0";
+  statPropsScripts.textContent = "0 / 0";
+  analyzerBox.textContent = "No file analyzed.";
+  codeOutput.value = "";
+  copyFeedback.className = "copy-feedback";
+  copyFeedback.textContent = "";
+
   copyBtn.disabled = true;
-  downloadBtn.disabled = true;
-  rebuildBtn.disabled = true;
+  downloadLuauBtn.disabled = true;
+  downloadRbxmxBtn.disabled = true;
   clearBtn.disabled = true;
-  setStatus("", "Ready for a .rbxm or .rbxmx file.");
+  setStatus("", "Waiting for .rbxm or .rbxmx file.");
 }
 
-async function copyFullLuau() {
-  const fullText = luauOutput.value;
+async function copyAllCode() {
+  const fullText = codeOutput.value;
   if (!fullText) return;
 
-  copyState.className = "copy-state";
+  const lineCount = fullText.split("\n").length;
+  const charCount = fullText.length;
+  copyFeedback.className = "copy-feedback";
 
   if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
     try {
       await navigator.clipboard.writeText(fullText);
-      copyState.textContent = `Copied ${fullText.length} chars cleanly.`;
+      copyFeedback.textContent = `Copied ${lineCount} lines (${charCount} chars).`;
       return;
     } catch (_) {
     }
   }
 
-  let fallbackOk = false;
-  const helperArea = document.createElement("textarea");
-  helperArea.value = fullText;
-  helperArea.setAttribute("readonly", "");
-  helperArea.style.position = "fixed";
-  helperArea.style.top = "0";
-  helperArea.style.left = "-9999px";
-  helperArea.style.opacity = "0";
-  document.body.appendChild(helperArea);
-  helperArea.focus();
-  helperArea.select();
-  helperArea.setSelectionRange(0, fullText.length);
+  let copied = false;
+  const offscreen = document.createElement("textarea");
+  offscreen.value = fullText;
+  offscreen.setAttribute("readonly", "");
+  offscreen.style.position = "fixed";
+  offscreen.style.top = "0";
+  offscreen.style.left = "-9999px";
+  offscreen.style.width = "100px";
+  offscreen.style.height = "100px";
+  offscreen.style.opacity = "0";
+  document.body.appendChild(offscreen);
+  offscreen.focus();
+  offscreen.select();
+  offscreen.setSelectionRange(0, fullText.length);
 
   try {
-    fallbackOk = document.execCommand("copy");
+    copied = document.execCommand("copy");
   } catch (_) {
-    fallbackOk = false;
+    copied = false;
   }
 
-  document.body.removeChild(helperArea);
+  document.body.removeChild(offscreen);
 
-  if (fallbackOk) {
-    copyState.textContent = `Copied ${fullText.length} chars cleanly.`;
+  if (copied) {
+    copyFeedback.textContent = `Copied ${lineCount} lines (${charCount} chars).`;
     return;
   }
 
-  luauOutput.focus();
-  luauOutput.select();
-  luauOutput.setSelectionRange(0, fullText.length);
-  copyState.className = "copy-state err";
-  copyState.textContent = "Clipboard blocked by browser; text selected.";
+  codeOutput.focus();
+  codeOutput.select();
+  codeOutput.setSelectionRange(0, fullText.length);
+  copyFeedback.className = "copy-feedback err";
+  copyFeedback.textContent = "Clipboard access denied; full script selected.";
 }
 
-function downloadLuauFile() {
-  const fullText = luauOutput.value;
-  if (!fullText) return;
-  const filename = `${state.baseName}.luau`;
-  const blob = new Blob([fullText], { type: "text/plain;charset=utf-8" });
+function triggerBlobDownload(content, filename, mime) {
+  const blob = new Blob([content], { type: mime });
   const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
   setTimeout(() => URL.revokeObjectURL(url), 1000);
-  copyState.className = "copy-state";
-  copyState.textContent = `Saved ${filename}`;
 }
 
-browseBtn.addEventListener("click", () => fileInput.click());
+function downloadLuau() {
+  const text = codeOutput.value;
+  if (!text) return;
+  const filename = `${appState.baseName}.luau`;
+  triggerBlobDownload(text, filename, "text/plain;charset=utf-8");
+  copyFeedback.className = "copy-feedback";
+  copyFeedback.textContent = `Downloaded ${filename}`;
+}
+
+function downloadUnpackedRbxmx() {
+  if (!appState.hasFile) return;
+  const xml = generateUnpackedRbxmx(appState.roots, appState.metaEntries);
+  const filename = `${appState.baseName}_unpacked.rbxmx`;
+  triggerBlobDownload(xml, filename, "application/xml;charset=utf-8");
+  copyFeedback.className = "copy-feedback";
+  copyFeedback.textContent = `Downloaded ${filename}`;
+}
+
+modeExecLocal.addEventListener("click", () => setMode("executor_local"));
+modeStudioLocal.addEventListener("click", () => setMode("studio_local"));
+modeStudioScript.addEventListener("click", () => setMode("studio_script"));
+
+tabTree.addEventListener("click", () => setAnalyzerTab("tree"));
+tabClasses.addEventListener("click", () => setAnalyzerTab("classes"));
+tabScripts.addEventListener("click", () => setAnalyzerTab("scripts"));
+tabMeta.addEventListener("click", () => setAnalyzerTab("meta"));
+
+selectBtn.addEventListener("click", () => fileInput.click());
 dropzone.addEventListener("click", () => fileInput.click());
 dropzone.addEventListener("keydown", (e) => {
   if (e.key === "Enter" || e.key === " ") {
@@ -1623,8 +2668,8 @@ dropzone.addEventListener("keydown", (e) => {
 });
 
 fileInput.addEventListener("change", (e) => {
-  const file = e.target.files && e.target.files[0];
-  if (file) handleFile(file);
+  const f = e.target.files && e.target.files[0];
+  if (f) processUploadedFile(f);
 });
 
 dropzone.addEventListener("dragover", (e) => {
@@ -1639,19 +2684,14 @@ dropzone.addEventListener("dragleave", () => {
 dropzone.addEventListener("drop", (e) => {
   e.preventDefault();
   dropzone.classList.remove("dragover");
-  const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-  if (file) handleFile(file);
+  const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+  if (f) processUploadedFile(f);
 });
 
-clearBtn.addEventListener("click", resetAll);
-copyBtn.addEventListener("click", copyFullLuau);
-downloadBtn.addEventListener("click", downloadLuauFile);
-rebuildBtn.addEventListener("click", rebuildAndRender);
-modeExecutorBtn.addEventListener("click", () => setTargetMode("executor"));
-modeStudioBtn.addEventListener("click", () => setTargetMode("studio"));
-optIncludeScripts.addEventListener("change", rebuildAndRender);
-optSkipEmpty.addEventListener("change", rebuildAndRender);
-optWrapFunc.addEventListener("change", rebuildAndRender);
+clearBtn.addEventListener("click", clearWorkspace);
+copyBtn.addEventListener("click", copyAllCode);
+downloadLuauBtn.addEventListener("click", downloadLuau);
+downloadRbxmxBtn.addEventListener("click", downloadUnpackedRbxmx);
 </script>
 </body>
-            </html>
+</html>
